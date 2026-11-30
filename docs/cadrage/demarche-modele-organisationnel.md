@@ -71,13 +71,15 @@ Un poste peut participer à plusieurs instances. Une instance peut réunir des r
 
 Les liens entre les deux dimensions doivent être explicites : rattachement administratif éventuel, poste assurant le secrétariat, poste ou direction sponsor, postes représentés et autorités responsables de l'exécution des décisions.
 
-## 2.4 Schéma de référence — le modèle cible en cinq niveaux
+## 2.4 Schéma de référence — deux dimensions complémentaires
 
-Le dessin du modèle cible en cinq niveaux est conservé comme représentation synthétique de la chaîne de la structure permanente : organisation, postes, responsabilités, activités et affectations.
+Le schéma ci-dessous met en évidence la primauté de la structure permanente. La dimension 1 présente la chaîne de structuration en cinq niveaux ; la dimension 2 regroupe les instances de gouvernance et de coordination qui **s'appuient sur cette structure** et interagissent avec elle de manière transverse.
 
-![Schéma du modèle cible en cinq niveaux](https://github.com/user-attachments/assets/86fa8391-28a5-4d67-afe2-8c26b1067b77)
+![Modèle organisationnel à deux dimensions complémentaires](images/modele-organisationnel-deux-dimensions.svg)
 
-Ce dessin ne représente pas à lui seul l'ensemble de l'architecture désormais retenue. Les instances de gouvernance et de coordination forment une **seconde dimension complémentaire**, reliée transversalement à la structure permanente, aux responsabilités, aux activités et aux processus. Elles ne constituent pas un niveau hiérarchique supplémentaire.
+Les instances ne constituent ni un sixième niveau ni une hiérarchie parallèle. Elles réunissent des postes ou leurs représentants, disposent d'un mandat explicite et produisent des avis, arbitrages ou décisions dans les limites de leurs pouvoirs. Les projets mobilisent ensuite temporairement des postes issus de plusieurs directions, sans modifier leurs rattachements permanents.
+
+Un exemple détaillé couvrant les directions, les postes, les instances d'entreprise, les comités client et les équipes projet est présenté dans [Exemple concret — organisation, projets et instances de gouvernance](exemple-organisation-projets-instances.md).
 
 ## 3. Responsabilités, activités et processus
 
@@ -205,6 +207,7 @@ Le modèle validé comprend :
 - un référentiel des instances et leurs fiches de mandat ;
 - une matrice de couverture des responsabilités et activités ;
 - les liens utiles avec les processus et les tâches BPMN ;
+- un ou plusieurs exemples concrets d'articulation entre directions, instances et projets ;
 - dans un second temps, les titulaires, membres, représentants et contributions opérationnelles.
 
 ## 10. Règle de méthode
