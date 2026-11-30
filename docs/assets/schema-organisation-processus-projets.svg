@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
+<title id="title">Du référentiel organisationnel aux processus et projets</title><desc id="desc">Schéma de relations entre postes, responsabilités, activités organisationnelles, éléments BPMN, RACI et contributions des personnes.</desc>
+<defs><style>
+text{font-family:Inter,Arial,sans-serif;fill:#172b4d}.eyebrow{font-size:18px;font-weight:700;letter-spacing:2px;fill:#64748b}.h1{font-size:34px;font-weight:750}.sub{font-size:19px;fill:#52637a}.head{font-size:20px;font-weight:750;fill:#fff}.boxTitle{font-size:20px;font-weight:750}.body{font-size:17px;fill:#52637a}.tiny{font-size:15px;fill:#64748b}.node{fill:#fff;stroke:#a8bacb;stroke-width:2}.blue{fill:#eaf3fb;stroke:#8db4d5;stroke-width:2}.purple{fill:#f1edfb;stroke:#b9a8df;stroke-width:2}.green{fill:#eaf6ef;stroke:#9ac8aa;stroke-width:2}.amber{fill:#fff5e6;stroke:#dfbd83;stroke-width:2}.dark{fill:#173b63}.line{stroke:#8da5bc;stroke-width:3;fill:none}.link{stroke:#6f9fc4;stroke-width:3;fill:none}.dash{stroke:#c08a36;stroke-width:3;stroke-dasharray:9 8;fill:none}
+</style></defs>
+<rect width="1600" height="1080" fill="#f7f9fc"/>
+<text x="80" y="70" class="eyebrow">RÉFÉRENTIEL • PROCESSUS • PROJETS</text><text x="80" y="120" class="h1">De l’organisation au travail réalisé</text><text x="80" y="158" class="sub">Une chaîne de références explicites : on réutilise les activités, on ne duplique pas les catalogues.</text>
+<rect x="70" y="215" width="320" height="82" rx="14" class="dark"/><text x="230" y="250" text-anchor="middle" class="head">POSTE</text><text x="230" y="276" text-anchor="middle" fill="#dbe8f5" font-size="16">ex. Chef de projet</text>
+<path d="M390 256 H455" class="line"/><path d="M445 247 L455 256 L445 265" class="line"/>
+<rect x="455" y="215" width="320" height="82" rx="14" class="blue"/><text x="615" y="250" text-anchor="middle" class="boxTitle">RESPONSABILITÉS</text><text x="615" y="276" text-anchor="middle" class="body">1 à 4 maximum par poste</text>
+<path d="M775 256 H840" class="line"/><path d="M830 247 L840 256 L830 265" class="line"/>
+<rect x="840" y="215" width="320" height="82" rx="14" class="green"/><text x="1000" y="250" text-anchor="middle" class="boxTitle">ACTIVITÉS DE RÉFÉRENCE</text><text x="1000" y="276" text-anchor="middle" class="body">1 à 4 maximum par responsabilité</text>
+<path d="M1160 256 H1225" class="line"/><path d="M1215 247 L1225 256 L1215 265" class="line"/>
+<rect x="1225" y="215" width="305" height="82" rx="14" class="purple"/><text x="1377" y="250" text-anchor="middle" class="boxTitle">PROCESSUS BPMN</text><text x="1377" y="276" text-anchor="middle" class="body">tâches et activités opérationnelles</text>
+<text x="1000" y="345" text-anchor="middle" class="tiny">Une activité organisationnelle peut être réutilisée dans plusieurs processus.</text>
+<path d="M1000 297 V390 H470 V435 M1000 390 H1130 V435" class="link"/>
+<rect x="110" y="435" width="720" height="215" rx="18" class="node"/><rect x="110" y="435" width="720" height="48" rx="18" class="dark"/><text x="470" y="466" text-anchor="middle" class="head">PROCESSUS A — Prospection commerciale</text>
+<rect x="150" y="515" width="260" height="90" rx="12" class="purple"/><text x="280" y="550" text-anchor="middle" class="boxTitle">Tâche BPMN A1</text><text x="280" y="580" text-anchor="middle" class="body">Qualifier l’opportunité</text>
+<rect x="520" y="515" width="260" height="90" rx="12" class="purple"/><text x="650" y="550" text-anchor="middle" class="boxTitle">Tâche BPMN A2</text><text x="650" y="580" text-anchor="middle" class="body">Préparer la proposition</text>
+<rect x="880" y="435" width="610" height="215" rx="18" class="node"/><rect x="880" y="435" width="610" height="48" rx="18" class="dark"/><text x="1185" y="466" text-anchor="middle" class="head">PROCESSUS B — Gestion d’une demande entrante</text>
+<rect x="930" y="515" width="250" height="90" rx="12" class="purple"/><text x="1055" y="550" text-anchor="middle" class="boxTitle">Tâche BPMN B1</text><text x="1055" y="580" text-anchor="middle" class="body">Qualifier la demande</text>
+<rect x="1230" y="515" width="220" height="90" rx="12" class="green"/><text x="1340" y="550" text-anchor="middle" class="boxTitle">Même référence</text><text x="1340" y="580" text-anchor="middle" class="body">Activité partagée</text>
+<path d="M1000 390 V405 H280 V515 M1000 405 H1055 V515" class="link"/>
+<rect x="70" y="715" width="700" height="260" rx="18" class="amber"/><text x="110" y="760" class="boxTitle">PERSONNES — deux modes d’affectation</text>
+<rect x="110" y="795" width="275" height="125" rx="12" fill="#fff" stroke="#dfbd83" stroke-width="1.5"/><text x="247" y="835" text-anchor="middle" class="boxTitle">Titulaire du poste</text><text x="247" y="870" text-anchor="middle" class="body">Lien structurel, daté</text><text x="247" y="895" text-anchor="middle" class="tiny">Le poste reste stable</text>
+<rect x="445" y="795" width="275" height="125" rx="12" fill="#fff" stroke="#dfbd83" stroke-width="1.5"/><text x="582" y="835" text-anchor="middle" class="boxTitle">Contributeurs</text><text x="582" y="870" text-anchor="middle" class="body">Lien opérationnel</text><text x="582" y="895" text-anchor="middle" class="tiny">Partiel ou multi-postes</text>
+<path d="M770 845 H840" class="dash"/>
+<rect x="840" y="715" width="690" height="260" rx="18" class="blue"/><text x="1185" y="760" text-anchor="middle" class="boxTitle">RACI — dans le contexte du processus / projet</text>
+<g><rect x="900" y="805" width="125" height="90" rx="12" fill="#fff" stroke="#8db4d5"/><text x="962" y="845" text-anchor="middle" class="boxTitle">R</text><text x="962" y="872" text-anchor="middle" class="tiny">Réalise</text>
+<rect x="1050" y="805" width="125" height="90" rx="12" fill="#fff" stroke="#8db4d5"/><text x="1112" y="845" text-anchor="middle" class="boxTitle">A</text><text x="1112" y="872" text-anchor="middle" class="tiny">Redevable</text>
+<rect x="1200" y="805" width="125" height="90" rx="12" fill="#fff" stroke="#8db4d5"/><text x="1262" y="845" text-anchor="middle" class="boxTitle">C</text><text x="1262" y="872" text-anchor="middle" class="tiny">Consulté</text>
+<rect x="1350" y="805" width="125" height="90" rx="12" fill="#fff" stroke="#8db4d5"/><text x="1412" y="845" text-anchor="middle" class="boxTitle">I</text><text x="1412" y="872" text-anchor="middle" class="tiny">Informé</text></g>
+<text x="1185" y="940" text-anchor="middle" class="tiny">Le RACI est défini explicitement : il n’est pas déduit du poste.</text>
+<text x="80" y="1030" class="tiny">Les liens entre activité de référence et éléments BPMN sont explicites, traçables et réutilisables. Schéma conceptuel, non BPMN normatif.</text>
+</svg>
