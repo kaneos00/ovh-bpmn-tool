@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<defs>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#0b58a8"/><stop offset="1" stop-color="#dcecff"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#17803d"/><stop offset="1" stop-color="#e4f6df"/></linearGradient>
+ <marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6Z" fill="#174b91"/></marker>
+ <marker id="arrG" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6Z" fill="#168044"/></marker>
+ <style>
+ .h{font:700 31px Arial,sans-serif;fill:#fff}.sub{font:italic 22px Arial,sans-serif;fill:#fff}
+ .num{font:700 27px Arial;fill:#fff}.lev{font:700 25px Arial;fill:#12345f}.desc{font:italic 19px Arial;fill:#17385e}
+ .ct{font:700 22px Arial;fill:#064a2b}.cd{font:italic 17px Arial;fill:#185438}
+ .small{font:18px Arial;fill:#23364d}.white{fill:#fff}
+ </style>
+</defs>
+<rect width="1600" height="1050" fill="#fff"/>
+<rect x="125" y="22" width="1350" height="75" rx="22" fill="#0b2456"/>
+<text x="800" y="70" text-anchor="middle" class="h" font-size="35">Modèle organisationnel à deux dimensions complémentaires</text>
+<!-- dimension 1 -->
+<rect x="30" y="125" width="805" height="770" rx="28" fill="#eaf3ff" stroke="#0865c2" stroke-width="5"/>
+<rect x="30" y="125" width="805" height="120" rx="25" fill="#0756a6"/>
+<text x="432" y="176" text-anchor="middle" class="h" font-size="36">Dimension 1 — Structure permanente</text>
+<text x="432" y="215" text-anchor="middle" class="sub">La chaîne organisationnelle de l’entreprise</text>
+<g>
+<rect x="125" y="270" width="650" height="105" rx="20" fill="#fff" stroke="#8bb8ed" stroke-width="3"/>
+<circle cx="80" cy="322" r="31" fill="#0756a6"/><text x="80" y="332" text-anchor="middle" class="num">1</text>
+<text x="165" y="315" class="lev">Organisation</text><text x="165" y="347" class="desc">L’entité globale</text>
+<path d="M450 377 V405" stroke="#174b91" stroke-width="4" marker-end="url(#arrB)"/>
+<rect x="125" y="410" width="650" height="105" rx="20" fill="#fff" stroke="#8bb8ed" stroke-width="3"/>
+<circle cx="80" cy="462" r="31" fill="#0756a6"/><text x="80" y="472" text-anchor="middle" class="num">2</text>
+<text x="165" y="455" class="lev">Postes</text><text x="165" y="487" class="desc">Les positions dans l’organisation</text>
+<path d="M450 517 V545" stroke="#174b91" stroke-width="4" marker-end="url(#arrB)"/>
+<rect x="125" y="550" width="650" height="105" rx="20" fill="#fff" stroke="#8bb8ed" stroke-width="3"/>
+<circle cx="80" cy="602" r="31" fill="#0756a6"/><text x="80" y="612" text-anchor="middle" class="num">3</text>
+<text x="165" y="595" class="lev">Responsabilités</text><text x="165" y="627" class="desc">Les domaines de redevabilité (4 maximum par poste)</text>
+<path d="M450 657 V685" stroke="#174b91" stroke-width="4" marker-end="url(#arrB)"/>
+<rect x="125" y="690" width="650" height="80" rx="20" fill="#fff" stroke="#8bb8ed" stroke-width="3"/>
+<circle cx="80" cy="730" r="31" fill="#0756a6"/><text x="80" y="740" text-anchor="middle" class="num">4</text>
+<text x="165" y="725" class="lev">Activités</text><text x="390" y="725" class="desc">Les actions associées</text>
+<path d="M450 772 V795" stroke="#174b91" stroke-width="4" marker-end="url(#arrB)"/>
+<rect x="125" y="800" width="650" height="75" rx="20" fill="#fff" stroke="#8bb8ed" stroke-width="3"/>
+<circle cx="80" cy="837" r="31" fill="#0756a6"/><text x="80" y="847" text-anchor="middle" class="num">5</text>
+<text x="165" y="845" class="lev">Affectations</text><text x="390" y="845" class="desc">Les personnes mobilisées</text>
+</g>
+<!-- dimension 2 -->
+<rect x="890" y="230" width="680" height="530" rx="28" fill="#e8f7e5" stroke="#188342" stroke-width="5"/>
+<rect x="890" y="230" width="680" height="125" rx="25" fill="#188342"/>
+<text x="1230" y="278" text-anchor="middle" class="h" font-size="31">Dimension 2 — Instances de gouvernance</text>
+<text x="1230" y="317" text-anchor="middle" class="sub">Une gouvernance transverse qui s’appuie sur la structure</text>
+<g fill="#fff" stroke="#7abf87" stroke-width="3">
+<rect x="920" y="390" width="195" height="140" rx="18"/><rect x="1130" y="390" width="195" height="140" rx="18"/><rect x="1340" y="390" width="195" height="140" rx="18"/>
+<rect x="920" y="555" width="195" height="140" rx="18"/><rect x="1130" y="555" width="195" height="140" rx="18"/><rect x="1340" y="555" width="195" height="140" rx="18"/>
+</g>
+<g class="ct" text-anchor="middle">
+<text x="1017" y="445">CODIR</text><text x="1227" y="445">COSTRAT</text><text x="1437" y="445">Comité qualité</text>
+<text x="1017" y="610">Comité projets</text><text x="1227" y="610">COPIL client</text><text x="1437" y="610">Autres instances</text>
+</g>
+<g class="cd" text-anchor="middle">
+<text x="1017" y="480">Décisions internes</text><text x="1227" y="480">Orientations long terme</text><text x="1437" y="480">Amélioration</text>
+<text x="1017" y="645">Portefeuille et arbitrages</text><text x="1227" y="645">Suivi contractuel</text><text x="1437" y="645">Selon les besoins</text>
+</g>
+<rect x="1045" y="145" width="370" height="60" rx="18" fill="#d5f3b9" stroke="#188342" stroke-width="3"/>
+<text x="1230" y="184" text-anchor="middle" font="700 23px Arial" fill="#174a2a">S’appuie sur la structure permanente</text>
+<path d="M1230 205 V225" stroke="#188342" stroke-width="6" marker-end="url(#arrG)"/>
+<!-- transversal links -->
+<g stroke="#168044" stroke-width="4" stroke-dasharray="11 9" fill="none" marker-start="url(#arrG)" marker-end="url(#arrG)">
+<path d="M840 330 H885"/><path d="M840 462 H885"/><path d="M840 602 H885"/><path d="M840 730 H885"/>
+</g>
+<text x="865" y="800" text-anchor="middle" class="small" transform="rotate(-90 865 800)">Liens transverses : représentation • participation • mandat • suivi</text>
+<!-- BPMN -->
+<path d="M835 875 H1230 V915" stroke="#174b91" stroke-width="5" fill="none" marker-end="url(#arrB)"/>
+<rect x="890" y="920" width="680" height="88" rx="22" fill="#f1ddf8" stroke="#9250b6" stroke-width="4"/>
+<text x="1230" y="958" text-anchor="middle" font="700 30px Arial" fill="#3e1760">Processus BPMN</text>
+<text x="1230" y="987" text-anchor="middle" font="italic 20px Arial" fill="#3e1760">La mise en œuvre opérationnelle</text>
+<text x="45" y="970" class="small">Flèches pleines : chaîne de structuration</text><text x="45" y="1000" class="small">Pointillés : relations transverses de gouvernance et coordination</text>
+</svg>
