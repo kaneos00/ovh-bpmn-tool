@@ -11,6 +11,9 @@ Je conserverais néanmoins une règle fondamentale : **la personne ne définit j
 
 # 1. Le modèle cible : 5 niveaux
 
+<img width="836" height="551" alt="image" src="https://github.com/user-attachments/assets/86fa8391-28a5-4d67-afe2-8c26b1067b77" />
+
+
 Je te propose cette architecture :
 
 1. **ORGANISATION**
