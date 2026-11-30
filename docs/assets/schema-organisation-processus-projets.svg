@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1430" viewBox="0 0 1600 1430" role="img" aria-labelledby="title desc">
 <title id="title">Du référentiel organisationnel aux processus et projets</title><desc id="desc">Schéma de relations entre postes, responsabilités, activités organisationnelles, éléments BPMN, RACI et contributions des personnes.</desc>
 <defs><style>
 text{font-family:Inter,Arial,sans-serif;fill:#172b4d}.eyebrow{font-size:18px;font-weight:700;letter-spacing:2px;fill:#64748b}.h1{font-size:34px;font-weight:750}.sub{font-size:19px;fill:#52637a}.head{font-size:20px;font-weight:750;fill:#fff}.boxTitle{font-size:20px;font-weight:750}.body{font-size:17px;fill:#52637a}.tiny{font-size:15px;fill:#64748b}.node{fill:#fff;stroke:#a8bacb;stroke-width:2}.blue{fill:#eaf3fb;stroke:#8db4d5;stroke-width:2}.purple{fill:#f1edfb;stroke:#b9a8df;stroke-width:2}.green{fill:#eaf6ef;stroke:#9ac8aa;stroke-width:2}.amber{fill:#fff5e6;stroke:#dfbd83;stroke-width:2}.dark{fill:#173b63}.line{stroke:#8da5bc;stroke-width:3;fill:none}.link{stroke:#6f9fc4;stroke-width:3;fill:none}.dash{stroke:#c08a36;stroke-width:3;stroke-dasharray:9 8;fill:none}
 </style></defs>
-<rect width="1600" height="1080" fill="#f7f9fc"/>
+<rect width="1600" height="1430" fill="#f7f9fc"/>
 <text x="80" y="70" class="eyebrow">RÉFÉRENTIEL • PROCESSUS • PROJETS</text><text x="80" y="120" class="h1">De l’organisation au travail réalisé</text><text x="80" y="158" class="sub">Une chaîne de références explicites : on réutilise les activités, on ne duplique pas les catalogues.</text>
 <rect x="70" y="215" width="320" height="82" rx="14" class="dark"/><text x="230" y="250" text-anchor="middle" class="head">POSTE</text><text x="230" y="276" text-anchor="middle" fill="#dbe8f5" font-size="16">ex. Chef de projet</text>
 <path d="M390 256 H455" class="line"/><path d="M445 247 L455 256 L445 265" class="line"/>
@@ -31,5 +31,19 @@ text{font-family:Inter,Arial,sans-serif;fill:#172b4d}.eyebrow{font-size:18px;fon
 <rect x="1200" y="805" width="125" height="90" rx="12" fill="#fff" stroke="#8db4d5"/><text x="1262" y="845" text-anchor="middle" class="boxTitle">C</text><text x="1262" y="872" text-anchor="middle" class="tiny">Consulté</text>
 <rect x="1350" y="805" width="125" height="90" rx="12" fill="#fff" stroke="#8db4d5"/><text x="1412" y="845" text-anchor="middle" class="boxTitle">I</text><text x="1412" y="872" text-anchor="middle" class="tiny">Informé</text></g>
 <text x="1185" y="940" text-anchor="middle" class="tiny">Le RACI est défini explicitement : il n’est pas déduit du poste.</text>
-<text x="80" y="1030" class="tiny">Les liens entre activité de référence et éléments BPMN sont explicites, traçables et réutilisables. Schéma conceptuel, non BPMN normatif.</text>
+<rect x="70" y="1010" width="1460" height="330" rx="18" class="node"/>
+<text x="110" y="1055" class="boxTitle">GOUVERNANCE — deux niveaux d’instances complémentaires</text>
+<rect x="110" y="1085" width="650" height="195" rx="14" class="blue"/>
+<text x="145" y="1125" class="boxTitle">Instances transversales permanentes</text>
+<text x="145" y="1165" class="body">CODIR : coordination et décisions de direction</text>
+<text x="145" y="1200" class="body">COSTRAT : orientations et arbitrages stratégiques</text>
+<text x="145" y="1235" class="body">Comité projets : portefeuille, priorités et dépendances</text>
+<rect x="840" y="1085" width="650" height="195" rx="14" class="purple"/>
+<text x="875" y="1125" class="boxTitle">Instances temporaires ou liées à un projet</text>
+<text x="875" y="1165" class="body">COPIL : objectifs, décisions et arbitrages du projet</text>
+<text x="875" y="1200" class="body">Comité technique : architecture, solutions et risques</text>
+<text x="875" y="1235" class="body">Comité de suivi / validation : avancement et livrables</text>
+<path d="M760 1180 H840" class="dash"/>
+<text x="800" y="1155" text-anchor="middle" class="tiny">coordination</text>
+<text x="110" y="1315" class="tiny">Les comités sont reliés aux directions, postes, personnes et projets par des liens de participation, de pilotage ou de décision — jamais par un rattachement hiérarchique implicite.</text>\n<text x="80" y="1390" class="tiny">Les liens entre activité de référence et éléments BPMN sont explicites, traçables et réutilisables. Schéma conceptuel, non BPMN normatif.</text>
 </svg>
