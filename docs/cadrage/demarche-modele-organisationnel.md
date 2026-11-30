@@ -71,6 +71,14 @@ Un poste peut participer à plusieurs instances. Une instance peut réunir des r
 
 Les liens entre les deux dimensions doivent être explicites : rattachement administratif éventuel, poste assurant le secrétariat, poste ou direction sponsor, postes représentés et autorités responsables de l'exécution des décisions.
 
+## 2.4 Schéma de référence — le modèle cible en cinq niveaux
+
+Le dessin du modèle cible en cinq niveaux est conservé comme représentation synthétique de la chaîne de la structure permanente : organisation, postes, responsabilités, activités et affectations.
+
+![Schéma du modèle cible en cinq niveaux](https://github.com/user-attachments/assets/86fa8391-28a5-4d67-afe2-8c26b1067b77)
+
+Ce dessin ne représente pas à lui seul l'ensemble de l'architecture désormais retenue. Les instances de gouvernance et de coordination forment une **seconde dimension complémentaire**, reliée transversalement à la structure permanente, aux responsabilités, aux activités et aux processus. Elles ne constituent pas un niveau hiérarchique supplémentaire.
+
 ## 3. Responsabilités, activités et processus
 
 ### 3.1 Responsabilité
