@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320" role="img" aria-labelledby="title desc">
 <title id="title">Organisation permanente — directions, postes et personnes</title><desc id="desc">Schéma conceptuel de l'organisation permanente, distinguant les directions, les postes, les titulaires structurels et les contributeurs opérationnels.</desc>
 <defs><style>
 text{font-family:Inter,Arial,sans-serif;fill:#172b4d}.eyebrow{font-size:18px;font-weight:700;letter-spacing:2px;fill:#64748b}.h1{font-size:34px;font-weight:750}.sub{font-size:19px;fill:#52637a}.dir{fill:#173b63;stroke:#173b63;stroke-width:2}.dirtext{fill:#fff;font-size:23px;font-weight:700}.post{fill:#fff;stroke:#9bb2ca;stroke-width:2}.posttitle{font-size:19px;font-weight:700}.small{font-size:16px;fill:#53657c}.person{fill:#eaf3fb;stroke:#8db4d5;stroke-width:1.5}.persontext{font-size:16px;font-weight:600;fill:#245477}.note{fill:#f4f7fb;stroke:#d6e0ea;stroke-width:1.5}.notetitle{font-size:19px;font-weight:700}.notetext{font-size:17px;fill:#52637a}.line{stroke:#9aafc4;stroke-width:3;fill:none}.dash{stroke:#c08a36;stroke-width:3;stroke-dasharray:9 8;fill:none}
 </style></defs>
-<rect width="1600" height="1000" fill="#f7f9fc"/>
+<rect width="1600" height="1320" fill="#f7f9fc"/>
 <text x="80" y="70" class="eyebrow">MODÈLE ORGANISATIONNEL</text><text x="80" y="120" class="h1">L’organisation permanente</text><text x="80" y="158" class="sub">Une structure stable de directions et de postes, indépendante des personnes qui les occupent.</text>
 <rect x="650" y="195" width="300" height="76" rx="16" class="dir"/><text x="800" y="242" text-anchor="middle" class="dirtext">Direction générale</text>
 <path d="M800 271 V315 H205 M205 315 H1395 M205 315 V355 M605 315 V355 M995 315 V355 M1395 315 V355" class="line"/>
@@ -22,5 +22,19 @@ text{font-family:Inter,Arial,sans-serif;fill:#172b4d}.eyebrow{font-size:18px;fon
 <rect x="100" y="720" width="610" height="145" rx="14" fill="#eaf3fb" stroke="#8db4d5" stroke-width="2"/><text x="130" y="760" class="posttitle">1. Affectation structurelle</text><text x="130" y="797" class="notetext">Une personne est titulaire d’un poste.</text><text x="130" y="830" class="notetext">Le poste reste en place lorsqu’elle le quitte.</text>
 <rect x="890" y="720" width="610" height="145" rx="14" fill="#fff5e6" stroke="#dfbd83" stroke-width="2"/><text x="920" y="760" class="posttitle">2. Contribution opérationnelle</text><text x="920" y="797" class="notetext">Une ou plusieurs personnes réalisent tout ou partie</text><text x="920" y="830" class="notetext">des responsabilités et activités, parfois sur plusieurs postes.</text>
 <path d="M710 792 H890" class="dash"/><text x="800" y="770" text-anchor="middle" class="small">distinctes</text>
-<text x="80" y="965" class="small">Schéma de cadrage — les intitulés de postes sont illustratifs ; aucun titulaire réel n’est désigné.</text>
+<rect x="65" y="950" width="1470" height="300" rx="20" class="note"/>
+<text x="100" y="995" class="notetitle">Instances de gouvernance — une dimension distincte de l’organigramme</text>
+<rect x="100" y="1020" width="650" height="175" rx="14" fill="#eaf3fb" stroke="#8db4d5" stroke-width="2"/>
+<text x="130" y="1055" class="posttitle">Instances transversales permanentes</text>
+<text x="130" y="1090" class="notetext">CODIR • COSTRAT • Comité projets • Comités métiers / expertise</text>
+<text x="130" y="1125" class="notetext">Participants issus de plusieurs directions et postes.</text>
+<text x="130" y="1160" class="notetext">Orientent, arbitrent, coordonnent ou consultent selon leur mandat.</text>
+<rect x="850" y="1020" width="650" height="175" rx="14" fill="#f1edfb" stroke="#b9a8df" stroke-width="2"/>
+<text x="880" y="1055" class="posttitle">Instances propres aux projets</text>
+<text x="880" y="1090" class="notetext">COPIL projet • Comité technique • Comité de suivi</text>
+<text x="880" y="1125" class="notetext">Membres choisis selon le projet, ses phases et ses besoins.</text>
+<text x="880" y="1160" class="notetext">Pilotent, suivent, valident ou traitent les sujets projet.</text>
+<path d="M750 1105 H850" class="dash"/>
+<text x="800" y="1080" text-anchor="middle" class="small">distincts</text>
+<text x="100" y="1225" class="small">La participation à un comité est un lien fonctionnel : elle ne crée ni poste ni rattachement hiérarchique.</text>\n<text x="80" y="1290" class="small">Schéma de cadrage — les intitulés de postes sont illustratifs ; aucun titulaire réel n’est désigné.</text>
 </svg>
