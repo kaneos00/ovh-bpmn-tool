@@ -18,6 +18,40 @@ Le second schéma représente la chaîne de référence : poste, responsabilité
 
 [Ouvrir le schéma SVG](../assets/schema-organisation-processus-projets.svg)
 
+ 
+## 3. Gouvernance et comités
+
+Le modèle représente les comités comme des **instances de gouvernance et de coordination distinctes de la structure hiérarchique**. Deux familles sont prises en compte :
+
+### Instances transversales permanentes
+
+Elles interviennent à l'échelle de l'organisation et réunissent des représentants de plusieurs directions ou expertises. Exemples :
+
+- **CODIR** : coordination générale et décisions relevant de la direction ;
+- **COSTRAT** : orientations stratégiques et arbitrages majeurs ;
+- **Comité projets** : portefeuille, priorités, dépendances et arbitrages transversaux ;
+- **Comités métiers ou d'expertise** : avis, cohérence et coordination sur un domaine.
+
+### Instances propres aux projets
+
+Elles sont constituées en fonction du projet, de sa durée et de ses besoins. Exemples :
+
+- **COPIL projet** : pilotage, décisions et arbitrages du projet ;
+- **Comité technique** : architecture, choix techniques, intégration et risques ;
+- **Comité de suivi** : avancement, alertes, actions et dépendances ;
+- **Comité de validation / recette** : examen et validation des livrables selon le mandat défini.
+
+### Règles de représentation
+
+- Un comité n'est ni une direction, ni un poste, ni une équipe projet : c'est une instance avec un mandat et un périmètre.
+- La participation d'une personne à un comité est indépendante de son rattachement hiérarchique ; une même personne peut siéger dans plusieurs instances.
+- Il faut distinguer le responsable ou président de l'instance, les membres permanents, les participants invités et les experts sollicités ponctuellement.
+- Les liens graphiques distinguent le rattachement hiérarchique, la participation, la coordination opérationnelle et l'autorité de décision ou d'arbitrage.
+- Le mandat de chaque instance précise son objectif, son périmètre, ses participants, sa fréquence et les décisions ou avis qu'elle peut produire.
+- Un comité projet peut rendre compte à une instance permanente (par exemple le Comité projets ou le COSTRAT) selon les règles de gouvernance retenues. Ce lien ne crée pas automatiquement une relation hiérarchique entre les participants.
+
+Les deux schémas ci-dessus illustrent ces deux niveaux sans figer la composition réelle des instances, qui dépendra de l'organisation et de chaque projet.
+
 ## Principes à retenir
 
 - Le poste est une position stable, indépendante de son titulaire.
