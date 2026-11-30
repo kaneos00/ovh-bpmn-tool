@@ -308,6 +308,27 @@ Ces décisions stabilisent le vocabulaire et les principes métier, mais ne vale
 
 ---
 
+## 12. Gouvernance et instances de comités
+
+Le modèle distingue deux familles d'instances, toutes deux séparées de l'organigramme hiérarchique :
+
+- **Instances transversales permanentes** : CODIR, COSTRAT, Comité projets et comités métiers ou d'expertise. Elles interviennent à l'échelle de l'organisation pour coordonner, orienter, arbitrer ou consulter selon leur mandat.
+- **Instances propres aux projets** : COPIL projet, comité technique, comité de suivi, comité de validation ou recette. Elles sont constituées selon les besoins, les phases et les enjeux de chaque projet.
+
+Un comité est défini par son objectif, son périmètre, son mandat, son responsable ou président, ses membres permanents, ses invités ou experts ponctuels, sa fréquence et les décisions, arbitrages ou avis qu'il peut produire.
+
+La participation à un comité est une relation fonctionnelle distincte du rattachement hiérarchique et de l'affectation opérationnelle. Une personne peut participer à plusieurs comités. Un comité projet peut rendre compte à une instance permanente selon les règles de gouvernance définies, sans créer de lien hiérarchique entre les participants.
+
+Les représentations graphiques distinguent donc :
+- le rattachement hiérarchique entre directions et postes ;
+- la participation d'un poste ou d'une personne à une instance ;
+- la coordination opérationnelle entre directions, postes et équipes projet ;
+- l'autorité de décision ou d'arbitrage exercée dans le périmètre du mandat.
+
+La composition réelle et les pouvoirs de chaque comité restent à définir selon l'organisation et les projets ; les exemples du schéma sont illustratifs.
+
+**Vue graphique :** [Organisation, processus, projets et comités](vue-graphique-modele-organisationnel.md).
+
 ## 11. Représentation graphique de référence
 
 Les deux schémas de synthèse sont disponibles dans la [vue graphique du modèle organisationnel](vue-graphique-modele-organisationnel.md) :
