@@ -13,13 +13,15 @@ Les responsabilités et les activités se rattachent aux postes de la structure 
 
 Cette architecture ne constitue pas une succession de niveaux hiérarchiques. Les instances forment une dimension complémentaire à la structure permanente, et non un étage supplémentaire de l'organigramme.
 
-## 2. Vue synthétique — le modèle cible en cinq niveaux
+## 2. Vue synthétique — deux dimensions complémentaires
 
-Le schéma ci-dessous reprend le dessin du modèle cible en cinq niveaux. Il représente la chaîne de structuration de la structure permanente et des affectations. Il doit désormais être lu avec la précision suivante : **les instances de gouvernance constituent la seconde dimension du modèle** ; elles ne forment pas un sixième niveau hiérarchique. Elles se relient aux postes, responsabilités, activités et processus selon leur mandat.
+Le schéma ci-dessous présente les deux dimensions avec une hiérarchie visuelle volontaire : la **structure permanente est la dimension principale** ; les instances de gouvernance et de coordination constituent une dimension transverse qui s'appuie sur les directions, les postes, les responsabilités et les activités existants.
 
-![Schéma du modèle cible en cinq niveaux](https://github.com/user-attachments/assets/86fa8391-28a5-4d67-afe2-8c26b1067b77)
+![Modèle organisationnel à deux dimensions complémentaires](images/modele-organisationnel-deux-dimensions.svg)
 
-Les cinq niveaux illustrent donc la chaîne de référence : organisation, postes, responsabilités, activités et affectations. Les instances et leurs mandats sont décrits dans la dimension B ci-dessous et dans les relations transverses du modèle.
+La dimension 1 conserve les cinq niveaux de référence : organisation, postes, responsabilités, activités et affectations. La dimension 2 regroupe des instances dotées d'un mandat explicite. Elles peuvent représenter, coordonner, instruire, recommander, arbitrer ou décider selon leurs pouvoirs, sans créer de hiérarchie parallèle ni modifier les rattachements permanents.
+
+L'application de ce modèle à une entreprise organisée en directions, avec des projets transverses et des comités internes et clients, est détaillée dans [Exemple concret — organisation, projets et instances de gouvernance](exemple-organisation-projets-instances.md).
 
 ## 2. Dimension A — Structure permanente
 
@@ -239,6 +241,8 @@ Ces vues exploitent un même modèle cohérent. Elles ne doivent pas devenir des
 - Le modèle doit rester compréhensible et exploitable sans outil spécialisé.
 
 ## 10. Référence documentaire
+
+Un exemple d'application complet, couvrant une Direction générale, les directions commerciale, opérations, méthodes et SI, les postes, les instances de gouvernance et les équipes projet, est disponible dans [Exemple concret — organisation, projets et instances de gouvernance](exemple-organisation-projets-instances.md).
 
 Ce document décrit le modèle fonctionnel et ses objets. La démarche de construction, de validation et de production des livrables est décrite dans [Démarche de construction du modèle organisationnel](demarche-modele-organisationnel.md).
 
