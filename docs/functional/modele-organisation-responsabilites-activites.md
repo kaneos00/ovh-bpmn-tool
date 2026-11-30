@@ -304,3 +304,15 @@ Le modèle devra donc distinguer l'**affectation structurelle au poste** de l'**
 ## 10.6 Conséquence pour la suite
 
 Ces décisions stabilisent le vocabulaire et les principes métier, mais ne valent pas validation de l'architecture technique V0.10 existante. Avant toute implémentation, il faudra comparer les entités et contraintes techniques actuelles à ces règles, identifier les écarts, puis proposer les adaptations nécessaires sans faire disparaître les données existantes.
+
+
+---
+
+## 11. Représentation graphique de référence
+
+Les deux schémas de synthèse sont disponibles dans la [vue graphique du modèle organisationnel](vue-graphique-modele-organisationnel.md) :
+
+- organisation permanente : directions, postes, titulaires et contributeurs opérationnels ;
+- articulation entre postes, responsabilités, activités organisationnelles, processus BPMN, projets et RACI.
+
+Ces schémas illustrent le cadrage fonctionnel et ne constituent pas une validation de l'implémentation technique.
