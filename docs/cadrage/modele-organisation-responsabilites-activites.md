@@ -13,6 +13,14 @@ Les responsabilités et les activités se rattachent aux postes de la structure 
 
 Cette architecture ne constitue pas une succession de niveaux hiérarchiques. Les instances forment une dimension complémentaire à la structure permanente, et non un étage supplémentaire de l'organigramme.
 
+## 2. Vue synthétique — le modèle cible en cinq niveaux
+
+Le schéma ci-dessous reprend le dessin du modèle cible en cinq niveaux. Il représente la chaîne de structuration de la structure permanente et des affectations. Il doit désormais être lu avec la précision suivante : **les instances de gouvernance constituent la seconde dimension du modèle** ; elles ne forment pas un sixième niveau hiérarchique. Elles se relient aux postes, responsabilités, activités et processus selon leur mandat.
+
+![Schéma du modèle cible en cinq niveaux](https://github.com/user-attachments/assets/86fa8391-28a5-4d67-afe2-8c26b1067b77)
+
+Les cinq niveaux illustrent donc la chaîne de référence : organisation, postes, responsabilités, activités et affectations. Les instances et leurs mandats sont décrits dans la dimension B ci-dessous et dans les relations transverses du modèle.
+
 ## 2. Dimension A — Structure permanente
 
 ### 2.1 Organisation et unités
