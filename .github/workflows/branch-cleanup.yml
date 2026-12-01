@@ -30,15 +30,14 @@ jobs:
     if: inputs.mode == 'preview'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout stable reference
+      - name: Checkout workflow source
         uses: actions/checkout@v4
         with:
-          ref: stable/v0.8
           fetch-depth: 0
       - name: Generate fresh preview
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           CLEANUP_MODE: preview
         run: python3 .github/scripts/branch-cleanup.py
       - name: Publish preview files
@@ -59,16 +58,15 @@ jobs:
       contents: write
       pull-requests: read
     steps:
-      - name: Checkout stable reference
+      - name: Checkout workflow source
         uses: actions/checkout@v4
         with:
-          ref: stable/v0.8
           fetch-depth: 0
       - name: Revalidate entire selection, then delete
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           CLEANUP_MODE: delete
-          CLEANUP_BRANCHES: \${{ inputs.branches }}
-          CLEANUP_CONFIRMATION: \${{ inputs.confirmation }}
+          CLEANUP_BRANCHES: ${{ inputs.branches }}
+          CLEANUP_CONFIRMATION: ${{ inputs.confirmation }}
         run: python3 .github/scripts/branch-cleanup.py
