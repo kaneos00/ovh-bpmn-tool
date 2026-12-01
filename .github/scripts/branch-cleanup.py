@@ -31,7 +31,7 @@ def is_protected(name):
     return name in PROTECTED_EXACT or name.startswith("release/") or name.startswith("production/")
 
 def snapshot():
-    names = [b["name"] for b in api_json(f"repos/{REPO}/branches?per_page=100")]
+    names = run(["gh", "api", "--paginate", f"repos/{REPO}/branches?per_page=100", "--jq", ".[].name"]).splitlines()
     prs = json.loads(run(["gh", "pr", "list", "--repo", REPO, "--state", "open",
                           "--limit", "1000", "--json", "number,title,headRefName,baseRefName,url"]) or "[]")
     used = {}
