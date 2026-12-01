@@ -19,8 +19,7 @@ jobs:
           fetch-depth: 0
 
       - name: Fetch every remote branch
-        run: |
-          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+        run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
 
       - name: Build exhaustive inventory
         env:
@@ -43,12 +42,11 @@ jobs:
               "--jq", ".[].name"
           ]).splitlines()
 
-          prs_raw = run([
+          prs = json.loads(run([
               "gh", "pr", "list", "--repo", repo, "--state", "all",
               "--limit", "1000",
               "--json", "headRefName,number,title,state,mergedAt,url"
-          ])
-          prs = json.loads(prs_raw or "[]")
+          ]) or "[]")
 
           protected_exact = {
               "main", "stable/v0.8",
@@ -69,10 +67,9 @@ jobs:
 
           rows = []
           for name in branches:
-              ref = f"refs/remotes/origin/{name}"
-              sha = run(["git", "rev-parse", ref])
-              meta = run(["git", "show", "-s", "--format=%cI%x09%s", sha])
-              date, subject = meta.split("\\t", 1)
+              sha = run(["git", "rev-parse", f"refs/remotes/origin/{name}"])
+              meta = run(["git", "show", "-s", "--format=%cI|%s", sha])
+              date, subject = meta.split("|", 1)
 
               branch_prs = [p for p in prs if p.get("headRefName") == name]
               open_prs = [p for p in branch_prs if p.get("state") == "OPEN"]
@@ -104,8 +101,10 @@ jobs:
                   reason = f"Le commit de tête n'est pas intégré dans {base}"
 
               rows.append({
-                  "branch": name, "classification": classification,
-                  "head_sha": sha, "last_commit_date": date,
+                  "branch": name,
+                  "classification": classification,
+                  "head_sha": sha,
+                  "last_commit_date": date,
                   "last_commit_subject": subject.replace("\\n", " "),
                   "open_prs": "; ".join(f"#{p['number']} {p['title']}" for p in open_prs),
                   "merged_prs": "; ".join(f"#{p['number']} {p['title']}" for p in merged_prs),
@@ -114,8 +113,8 @@ jobs:
 
           rows.sort(key=lambda r: (r["classification"], r["branch"]))
           fields = list(rows[0].keys()) if rows else [
-              "branch","classification","head_sha","last_commit_date",
-              "last_commit_subject","open_prs","merged_prs","reason"
+              "branch", "classification", "head_sha", "last_commit_date",
+              "last_commit_subject", "open_prs", "merged_prs", "reason"
           ]
 
           with open("branch-inventory.csv", "w", newline="", encoding="utf-8") as f:
@@ -130,8 +129,8 @@ jobs:
               "KEEP_PROTECTED": "À conserver — références protégées",
           }
           counts = {}
-          for r in rows:
-              counts[r["classification"]] = counts.get(r["classification"], 0) + 1
+          for row in rows:
+              counts[row["classification"]] = counts.get(row["classification"], 0) + 1
 
           lines = [
               "# Inventaire exhaustif des branches",
@@ -149,22 +148,26 @@ jobs:
           lines += [
               "",
               "> Audit en lecture seule : aucune branche ni PR n'est modifiée ou supprimée.",
-              "> Une branche n'est proposée à la suppression que si son commit de tête est un ancêtre de stable/v0.8 et qu'aucune PR n'est ouverte.",
+              "> Une branche n'est proposée à la suppression que si son commit de tête est déjà intégré dans stable/v0.8 et qu'aucune PR n'est ouverte.",
               "> Les branches non intégrées à V0.8 restent à examiner, même si une PR a été fusionnée par squash ou vers une autre branche.",
           ]
 
           for key, label in labels.items():
               lines += ["", f"## {label}", ""]
-              selected = [r for r in rows if r["classification"] == key]
+              selected = [row for row in rows if row["classification"] == key]
               if not selected:
                   lines.append("_Aucune branche._")
                   continue
-              lines += ["| Branche | Dernier commit | PR ouvertes | Motif |",
-                        "|---|---|---|---|"]
-              for r in selected:
-                  subject = r["last_commit_subject"].replace("|", "\\|")
-                  opens = r["open_prs"].replace("|", "\\|") or "—"
-                  lines.append(f"| `{r['branch']}` | {subject[:100]} | {opens} | {r['reason']} |")
+              lines += [
+                  "| Branche | Dernier commit | PR ouvertes | Motif |",
+                  "|---|---|---|---|"
+              ]
+              for row in selected:
+                  subject = row["last_commit_subject"].replace("|", "\\\\|")
+                  opens = row["open_prs"].replace("|", "\\\\|") or "—"
+                  lines.append(
+                      f"| `{row['branch']}` | {subject[:100]} | {opens} | {row['reason']} |"
+                  )
 
           report = "\\n".join(lines) + "\\n"
           with open("branch-inventory.md", "w", encoding="utf-8") as f:
