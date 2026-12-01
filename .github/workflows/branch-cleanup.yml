@@ -4,17 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "preview = aucun changement ; delete = suppression des branches listées"
+        description: "preview = aucun changement ; delete = suppression des 20 branches préautorisées encore sûres"
         type: choice
         required: true
         default: preview
         options:
           - preview
           - delete
-      branches:
-        description: "Noms exacts des branches, séparés par des virgules ou retours à la ligne (mode delete)"
-        type: string
-        required: false
       confirmation:
         description: "Saisir exactement DELETE BRANCHES pour autoriser le mode delete"
         type: string
@@ -51,8 +47,8 @@ jobs:
           retention-days: 30
 
   delete:
-    name: Delete explicitly selected and revalidated branches
-    if: inputs.mode == 'delete' && inputs.confirmation == 'DELETE BRANCHES' && inputs.branches != ''
+    name: Delete pre-authorized and revalidated branches
+    if: inputs.mode == 'delete' && inputs.confirmation == 'DELETE BRANCHES'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -67,6 +63,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           CLEANUP_MODE: delete
-          CLEANUP_BRANCHES: ${{ inputs.branches }}
           CLEANUP_CONFIRMATION: ${{ inputs.confirmation }}
         run: python3 .github/scripts/branch-cleanup.py
