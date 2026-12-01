@@ -1,0 +1,72 @@
+name: Branch cleanup (guarded)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = aucun changement ; delete = suppression des branches listées"
+        type: choice
+        required: true
+        default: preview
+        options:
+          - preview
+          - delete
+      branches:
+        description: "Noms exacts des branches, séparés par des virgules ou retours à la ligne (mode delete)"
+        type: string
+        required: false
+      confirmation:
+        description: "Saisir exactement DELETE BRANCHES pour autoriser le mode delete"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  preview:
+    name: Recompute safe candidates (read-only)
+    if: inputs.mode == 'preview'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout workflow source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Generate fresh preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CLEANUP_MODE: preview
+        run: python3 .github/scripts/branch-cleanup.py
+      - name: Publish preview files
+        uses: actions/upload-artifact@v4
+        with:
+          name: branch-cleanup-preview
+          path: |
+            branch-cleanup.md
+            branch-cleanup.csv
+          if-no-files-found: error
+          retention-days: 30
+
+  delete:
+    name: Delete explicitly selected and revalidated branches
+    if: inputs.mode == 'delete' && inputs.confirmation == 'DELETE BRANCHES' && inputs.branches != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Checkout workflow source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Revalidate entire selection, then delete
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CLEANUP_MODE: delete
+          CLEANUP_BRANCHES: ${{ inputs.branches }}
+          CLEANUP_CONFIRMATION: ${{ inputs.confirmation }}
+        run: python3 .github/scripts/branch-cleanup.py
