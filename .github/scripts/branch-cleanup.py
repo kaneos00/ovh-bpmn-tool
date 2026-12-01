@@ -126,9 +126,7 @@ def main():
 
     if MODE != "delete" or CONFIRMATION != "DELETE BRANCHES":
         raise SystemExit("Confirmation incorrecte ou mode invalide. Aucune suppression effectuée.")
-    requested = sorted(set(x.strip() for x in REQUESTED.replace(",", "\n").splitlines() if x.strip()))
-    if not requested:
-        raise SystemExit("Aucune branche sélectionnée. Aucune suppression effectuée.")
+    requested = sorted(AUTHORIZED_BRANCHES)
     by_name = {r["branch"]: r for r in rows}
     rejected = []
     for name in requested:
