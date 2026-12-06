@@ -1,242 +1,290 @@
-Dans ce cas, je ferais évoluer légèrement le modèle : il ne s'agit plus seulement de construire un organigramme avec des fiches de poste, mais un **référentiel organisationnel qui relie la structure de l'entreprise à ses processus et aux activités réellement réalisées par les collaborateurs**.
+# Évolution 2 — Fiches de poste, affectations et responsabilités
 
-C'est une approche particulièrement intéressante, car elle permet de répondre à quatre questions différentes :
+**Dépôt :** `kaneos00/ovh-bpmn-tool`  
+**Branche de cadrage :** `planning/admin-ux-v0.10`  
+**Statut :** spécification fonctionnelle consolidée — cible à intégrer dans la V0.10  
+**Périmètre :** organisation générale, postes, fonctions, affectations projet, responsabilités et articulation ultérieure avec BPMN/RACI.
 
-1. Comment l'entreprise est-elle organisée ?
-2. Quelles responsabilités sont attachées à chaque poste ?
-3. Dans quels processus ces responsabilités sont-elles exercées ?
-4. Qui réalise effectivement les activités au quotidien ?
+## 1. Objet de l'évolution
 
-Je conserverais néanmoins une règle fondamentale : **la personne ne définit jamais l'organisation ; elle est affectée à une partie de l'organisation et de ses responsabilités.**
+L'évolution 2 doit fournir un référentiel organisationnel cohérent reliant les postes, les fonctions qui les composent, les personnes qui occupent ces postes et les responsabilités exercées dans chaque périmètre.
 
-# 1. Le modèle cible : 5 niveaux
+Elle doit permettre de répondre à quatre questions :
 
-<img width="836" height="551" alt="image" src="https://github.com/user-attachments/assets/86fa8391-28a5-4d67-afe2-8c26b1067b77" />
+1. Quels postes sont nécessaires au fonctionnement de l'organisation ?
+2. Quelles fonctions composent chaque poste ?
+3. Qui est affecté à chaque poste, dans l'organisation générale ou dans un projet ?
+4. Parmi les fonctions du poste, lesquelles sont effectivement exercées dans chaque affectation ?
 
+Le principe structurant est impératif :
 
-Je te propose cette architecture :
+**On affecte une personne à un poste. On ne crée pas une affectation autonome personne-fonction. Dans chaque affectation, on confirme les fonctions du poste que la personne exerce réellement.**
 
-1. **ORGANISATION**
-   - Directions, services, unités
-2. **POSTES**
-   - Positions indépendantes des personnes
-3. **RESPONSABILITÉS**
-   - Maximum 4 par poste
-4. **ACTIVITÉS / TÂCHES**
-   - Maximum 4 par responsabilité
-5. **AFFECTATIONS**
-   - Personnes réalisant tout ou partie des activités
+La fiche de poste décrit le contenu théorique du poste. L'affectation décrit son occupation réelle dans un contexte et une période déterminés.
 
-Les processus BPMN viennent se rattacher aux activités et responsabilités concernées.
+## 2. Vocabulaire et objets métier
 
-# 2. Le point essentiel : ne pas confondre responsabilité et activité BPMN
+### 2.1 Fonction
 
-Il faut maintenir deux référentiels distincts, mais reliés.
+Une fonction décrit un domaine cohérent de responsabilités et d'activités nécessaires au fonctionnement de l'organisation.
 
-**Le référentiel organisationnel** décrit ce que l'entreprise doit faire et qui en porte la responsabilité.
+Elle possède notamment :
+- un code, un intitulé et une description ;
+- une finalité ou mission ;
+- des activités descriptives ;
+- les compétences associées.
 
-**Le référentiel des processus** décrit comment le travail est effectivement réalisé.
+La fonction est indépendante d'une personne et d'un projet. Elle peut être réutilisée dans plusieurs postes lorsque cela correspond au modèle métier.
 
-Prenons un exemple.
+### 2.2 Poste et fiche de poste
 
-**Poste : Directeur commercial**
+Un poste est un ensemble cohérent d'une ou plusieurs fonctions. La fiche de poste constitue son référentiel descriptif.
 
-**Responsabilité R2 : Piloter le développement commercial et la cellule BizDev**
+Exemple : le poste « Chef de projet » peut regrouper les fonctions :
+- Pilotage de projet ;
+- Coordination des intervenants ;
+- Suivi des coûts et des délais ;
+- Avant-vente.
 
-| Activités rattachées à R2 | Processus concernés |
-|---|---|
-| A1. Identifier les opportunités | Prospection commerciale |
-| A2. Qualifier les opportunités | Qualification des affaires |
-| A3. Piloter la réalisation des POC | Réalisation des POC |
-| A4. Évaluer les résultats et décider des suites | Validation des POC |
+Le poste ne se réduit donc pas à une fonction unique. Toutes les fonctions nécessaires au bon fonctionnement de l'organisation doivent être recensées et rattachées à un poste.
 
-**Dans les processus BPMN :**
+Les limites de cardinalité décidées pour les fiches (notamment les plafonds de fonctions, activités et compétences) doivent être explicitées et contrôlées dans le modèle et les validations. Elles ne doivent pas être déduites de simples limites d'affichage.
 
-- Le commercial réalise la qualification.
-- Le responsable BizDev coordonne le POC.
-- Le responsable technique contribue à sa réalisation.
-- Le directeur commercial supervise.
-- Le directeur général valide les engagements qui relèvent de son autorité.
+### 2.3 Affectation
 
-Tu remarqueras que le directeur commercial reste responsable de son domaine, même s'il ne réalise pas personnellement toutes les activités.
+Une affectation relie :
+- une personne ;
+- un poste ;
+- un périmètre (organisation générale ou projet) ;
+- une période de validité ;
+- éventuellement un pourcentage de mobilisation pour une affectation projet ;
+- la sélection des fonctions du poste exercées dans ce contexte.
 
-C'est exactement la distinction qu'il faut préserver.
+La sélection des fonctions est une propriété de l'affectation, et non du poste ni de la personne globalement.
 
-# 3. Comment gérer le lien entre postes et processus ?
+**Règle par défaut : toutes les fonctions du poste sont sélectionnées lors de la création d'une affectation.** L'utilisateur peut ensuite décocher celles qui ne sont pas exercées dans ce périmètre.
 
-Je recommande une relation plusieurs-à-plusieurs.
+Chaque affectation conserve sa propre sélection. Une modification de la sélection dans le projet A ne modifie pas celle du projet B ni celle de l'organisation générale.
 
-- Un poste peut contribuer à plusieurs processus.
-- Un processus peut mobiliser plusieurs postes.
-- Une activité organisationnelle peut être mobilisée dans plusieurs processus.
-- Une tâche BPMN peut être rattachée à une activité organisationnelle.
+### 2.4 Périmètre
 
-C'est important : il ne faut surtout pas recopier les activités dans chaque processus.
+Les responsabilités sont appréciées dans un périmètre explicite :
+- organisation générale ;
+- projet identifié.
 
-Voici le fonctionnement :
+L'unicité de responsabilité est évaluée séparément dans chaque périmètre et sur chaque période. Une fonction peut donc avoir un responsable dans l'organisation générale et des responsables différents dans les projets A et B.
 
-**Référentiel organisationnel**
+## 3. Affectation dans l'organisation générale
 
-Poste : Directeur commercial
+Une affectation organisationnelle associe une personne à un poste permanent pour une période.
 
-Responsabilité : Piloter le développement commercial
+Données attendues :
+- personne ;
+- poste ;
+- date de début ;
+- date de fin facultative ;
+- fonctions exercées, sélectionnées parmi celles du poste ;
+- indicateur éventuel d'intérim et note.
 
-Activité : Qualifier les opportunités
+Une date de fin vide signifie que l'affectation reste ouverte jusqu'à sa clôture ou sa modification.
 
-**Association réutilisable**
+La personne porte la responsabilité des fonctions sélectionnées dans le périmètre de l'organisation générale.
 
-- **Processus A** : Prospection commerciale
-  - Tâche BPMN : Qualifier une opportunité
-- **Processus B** : Gestion d'une demande entrante
-  - Tâche BPMN : Qualifier une opportunité
+La gestion actuelle des dates, de l'intérim et de l'historique dans `OrganizationAssignment` doit être réutilisée et étendue, pas remplacée.
 
-Les deux tâches BPMN peuvent pointer vers la même activité du référentiel organisationnel.
+## 4. Affectation dans un projet
 
-Ainsi, si la responsabilité évolue, tu ne dois pas réécrire tous les processus.
+Une affectation projet associe une personne à un poste dans un projet donné.
 
-# 4. Comment gérer les personnes qui réalisent réellement le travail ?
+Données attendues :
+- personne, membre autorisé du projet ;
+- projet ;
+- poste projet, rattaché si possible à un poste permanent de référence ;
+- date de début ;
+- date de fin facultative ;
+- pourcentage de mobilisation ;
+- fonctions exercées parmi les fonctions du poste de référence ou du poste projet.
 
-C'est là que je ferais une distinction supplémentaire entre deux notions :
+Un même collaborateur peut être affecté au même poste sur plusieurs projets et ne pas y exercer exactement les mêmes fonctions.
 
-- **Le poste responsable** : celui qui porte la responsabilité organisationnelle.
-- **Le contributeur opérationnel** : la personne qui réalise tout ou partie de l'activité.
+### Exemple
 
-Par exemple :
+La fiche de poste « Chef de projet » contient quatre fonctions.
 
-| Activité | Poste responsable | Personnes contributrices |
-|---|---|---|
-| Identifier les opportunités | Directeur commercial | Commercial A, Commercial B |
-| Qualifier les opportunités | Directeur commercial | Commercial A |
-| Piloter les POC | Directeur commercial | Responsable BizDev |
-| Réaliser les POC | Responsable technique | Technicien A, Technicien B |
-| Valider les engagements | Directeur général | Directeur général |
+**Projet A — affectation comme chef de projet**
+- Pilotage de projet : sélectionné ;
+- Coordination : sélectionnée ;
+- Suivi des coûts et des délais : sélectionné ;
+- Avant-vente : non sélectionnée.
 
-Il faut pouvoir affecter plusieurs personnes à une activité, mais aussi plusieurs activités à une personne.
+**Projet B — affectation comme chef de projet**
+- Pilotage de projet : sélectionné ;
+- Coordination : sélectionnée ;
+- Suivi des coûts et des délais : sélectionné ;
+- Avant-vente : sélectionnée.
 
-Une personne peut donc travailler sur plusieurs domaines sans que cela implique de créer plusieurs postes dans l'organigramme.
+La fiche de poste reste identique. Les deux affectations conservent des sélections indépendantes.
 
-Je recommande également de distinguer :
+Le cumul des pourcentages des affectations projet d'une personne ne doit pas dépasser 100 % sur une même période, en tenant compte des chevauchements. Les affectations organisationnelles et projet sont deux dimensions distinctes : le poste organisationnel ne doit pas être additionné mécaniquement aux quotités projet.
 
-- Le responsable de l'activité.
-- Le ou les réalisateurs.
-- Les contributeurs ponctuels.
-- Les personnes qui valident.
+## 5. Responsabilité unique par fonction, périmètre et période
 
-On retrouve ainsi une logique proche du RACI, mais avec un avantage : les responsabilités sont d'abord définies au niveau organisationnel, puis les personnes sont affectées.
+Une fonction sélectionnée dans une affectation signifie que la personne en porte la responsabilité dans le périmètre concerné.
 
-**Attention :** je ne ferais pas une matrice RACI complète pour chaque tâche de chaque processus dès le départ. Ce serait beaucoup trop lourd pour 50 personnes.
+**Pour une fonction donnée, il ne peut y avoir qu'un seul responsable à la fois dans un même périmètre.**
 
-# 5. La structure de données que je construirais
+Cette règle est vérifiée séparément :
+- dans l'organisation générale ;
+- dans chaque projet.
 
-Je retiendrais finalement six objets métier.
+Elle n'interdit pas que des responsables différents soient désignés dans des projets différents, ni qu'un responsable de projet soit différent du responsable organisationnel.
 
-| Objet | Contenu |
-|---|---|
-| Organisation | Services, directions et rattachements |
-| Poste | Mission, rattachement, titulaire théorique |
-| Responsabilité | Les 4 responsabilités maximum du poste |
-| Activité | Les 4 activités maximum de chaque responsabilité |
-| Personne | Collaborateurs de l'entreprise |
-| Affectation | Liens entre personnes, postes et activités |
+Le système doit détecter les doubles responsabilités et les périodes qui se chevauchent. Il doit également signaler les périodes pendant lesquelles une fonction nécessaire n'a aucun responsable.
 
-Et deux relations complémentaires :
+Les contrôles doivent être réalisés côté serveur et de façon transactionnelle pour éviter que deux affectations concurrentes créent une responsabilité contradictoire.
 
-1. Association activité organisationnelle ↔ tâche BPMN.
-2. Association personne ↔ activité, avec son rôle opérationnel.
+## 6. Affectation et RACI : deux notions distinctes
 
-Cela évite de mélanger les données organisationnelles avec les données des processus.
+L'affectation décrit **qui est responsable d'une fonction** dans un périmètre.
 
-# 6. Comment représenter cela dans les BPMN ?
+Le RACI décrit les contributions opérationnelles aux activités ou tâches :
+- réalisation ;
+- validation ;
+- consultation ;
+- information ;
+- assistance ou contribution.
 
-Je recommande une règle très importante :
+Une personne peut réaliser une activité sans être responsable de la fonction qui la contient. Plusieurs personnes peuvent contribuer à une activité sans devenir responsables de la fonction.
 
-**Les couloirs BPMN représentent les postes ou les rôles organisationnels, jamais les noms des personnes.**
+Le RACI ne doit donc pas être utilisé pour déduire automatiquement le responsable organisationnel. Inversement, l'affectation à un poste ne doit pas générer automatiquement des responsabilités RACI sur toutes les tâches BPMN.
 
-Par exemple :
+Les couloirs BPMN représentent des postes ou rôles, pas les noms des personnes. Les personnes affectées peuvent être consultées dans une vue complémentaire.
 
-**Processus : Réaliser un POC commercial**
+## 7. Fiche individuelle d'affectation
 
-**Couloir : Directeur commercial**
-- Définir les objectifs du POC
-- Superviser le POC
+Chaque personne doit disposer d'une vue consolidée présentant :
+- les postes occupés dans l'organisation générale ;
+- les périodes et éventuels intérims ;
+- les fonctions retenues dans chaque affectation organisationnelle ;
+- les projets sur lesquels elle intervient ;
+- les postes occupés dans chaque projet ;
+- les fonctions exercées dans chaque affectation projet ;
+- les dates et pourcentages de mobilisation ;
+- les affectations en cours et terminées.
 
-**Couloir : Responsable BizDev**
-- Organiser le POC
-- Suivre sa réalisation
+Cette vue est une projection des objets de référence. Elle ne constitue pas une source de données parallèle.
 
-**Couloir : Responsable technique**
-- Réaliser les travaux techniques
-- Évaluer les résultats techniques
+## 8. Diagnostics de cohérence organisationnelle
 
-Illustration fonctionnelle simplifiée, pas une notation BPMN complète.
+Les diagnostics doivent être disponibles au niveau global et par projet. Ils signalent les situations à examiner, sans corriger automatiquement les données ni bloquer systématiquement une affectation.
 
-Dans une vue complémentaire, on peut afficher les personnes affectées aux tâches, sans toucher au diagramme de référence.
+### 8.1 Couverture
 
-Cela permet de conserver des processus stables malgré les mouvements de personnel.
+Détecter :
+- les fonctions nécessaires non rattachées à un poste ;
+- les fonctions d'un poste qui ne sont sélectionnées dans aucune affectation active ;
+- les fonctions sans responsable dans un périmètre et une période ;
+- les postes sans affectation ou insuffisamment couverts.
 
-# 7. Les indicateurs que le système pourrait produire
+### 8.2 Unicité et périodes
 
-C'est là que le modèle devient réellement intéressant pour la direction.
+Détecter :
+- plusieurs personnes responsables de la même fonction dans le même périmètre et sur une période qui se chevauche ;
+- les trous de couverture lors des changements de responsable ;
+- les incohérences entre dates d'affectation et dates de responsabilité.
 
-Avec les six objets et les associations proposées, tu peux obtenir automatiquement :
+### 8.3 Taux de couverture des postes
 
-| Indicateur | Question à laquelle il répond |
-|---|---|
-| Couverture des responsabilités | Toutes les responsabilités ont-elles un porteur ? |
-| Couverture des activités | Toutes les activités sont-elles réalisées par quelqu'un ? |
-| Surcharge | Certaines personnes cumulent-elles trop d'activités ? |
-| Dépendance | Certaines activités reposent-elles sur une seule personne ? |
-| Doublons | Plusieurs personnes réalisent-elles la même activité sans justification ? |
-| Écart organisationnel | Des activités sont-elles réalisées sans être prévues dans les fiches de poste ? |
-| Processus sans responsable | Certaines tâches BPMN ne sont-elles pas rattachées à aucun rôle ? |
+Pour chaque affectation, calculer :
 
-Attention : pour mesurer la surcharge, il faudra éventuellement ajouter une estimation de charge ou une quotité d'intervention. Le simple nombre d'activités ne suffit pas.
+`Taux de couverture = nombre de fonctions sélectionnées / nombre de fonctions rattachées au poste`
 
-# 8. Ma proposition d'architecture définitive
+Une couverture faible doit produire une alerte informative. Une proportion importante de personnes qui n'exercent qu'une seule fonction d'un poste peut révéler :
+- une fiche de poste trop large ;
+- un regroupement incohérent de fonctions ;
+- une organisation mal structurée ;
+- des postes à redéfinir.
 
-Pour éviter de construire une usine à gaz, je retiendrais cette organisation dans ton futur outil :
+Le seuil d'alerte doit être paramétrable ou défini lors de la conception des diagnostics. Il ne doit pas être transformé en règle bloquante sans décision métier.
 
-1. **Organigramme**
-   - Visualisation des directions, services et postes.
-2. **Référentiel des postes**
-   - Fiches de poste, missions et rattachements hiérarchiques.
-3. **Responsabilités et activités**
-   - Les 4 responsabilités et les 4 activités maximum par responsabilité.
-4. **Collaborateurs et affectations**
-   - Postes occupés et activités effectivement réalisées par les personnes.
-5. **Cartographie des processus**
-   - Liens entre responsabilités, activités organisationnelles et tâches BPMN.
-6. **Tableau de bord organisationnel**
-   - Couverture, répartition, dépendances et écarts.
+### 8.4 Cumul des affectations projet
 
-# 9. Une dernière décision de conception importante
+Calculer le cumul des pourcentages d'une personne en tenant compte des périodes qui se chevauchent. Signaler ou empêcher un cumul supérieur à 100 % selon la règle métier validée ; la règle cible est de refuser une nouvelle affectation qui ferait dépasser 100 %.
 
-Je te conseille de ne pas confondre les deux affectations suivantes :
+## 9. Évolution des fiches de poste et historique
 
-- **Affectation structurelle** : Marie occupe le poste de directeur commercial à 100 %.
-- **Affectation opérationnelle** : Marie réalise 30 % de l'activité de pilotage des POC, 20 % du développement commercial, etc.
+Une modification du contenu d'un poste ne doit pas modifier silencieusement les fonctions sélectionnées dans les affectations existantes.
 
-Les deux informations sont complémentaires, mais elles ne sont pas équivalentes.
+Lorsqu'une fonction est ajoutée, retirée ou désactivée :
+- identifier les affectations concernées ;
+- signaler les sélections à réexaminer ;
+- préserver les données historiques ;
+- demander une action explicite pour actualiser les affectations en cours.
 
-Il faut aussi permettre à une personne de contribuer à une activité sans en être responsable.
+Les affectations terminées doivent rester consultables avec la composition du poste et la sélection de fonctions applicables à l'époque. La stratégie de versionnement ou de photographie historique du contenu de poste doit être précisée avant implémentation.
 
----
+## 10. Rapprochement ultérieur avec BPMN
 
-**Mon avis :** cette architecture est suffisamment structurée pour une entreprise de 50 personnes et pourra évoluer sans refonte.
+Dans une étape ultérieure, les activités descriptives des fonctions seront rapprochées des activités/tâches BPMN et les postes des lanes.
 
-Elle apporte surtout une distinction fondamentale : l'entreprise définit les postes, les postes définissent les responsabilités, les responsabilités se déclinent en activités, les processus utilisent ces activités et les collaborateurs sont affectés à leur réalisation.
+Le rapprochement doit permettre d'identifier :
+- les activités organisationnelles sans correspondance dans les processus ;
+- les tâches BPMN sans correspondance dans le référentiel ;
+- les écarts entre responsabilités définies et travail décrit ;
+- les incohérences entre postes, lanes et acteurs RACI.
 
-C'est cette chaîne qui doit constituer le socle du référentiel.
+Les correspondances proposées sont confirmées par un utilisateur habilité. Elles ne modifient pas automatiquement les fiches de poste ou les affectations.
 
-Je ferais de ce modèle le référentiel commun entre l'organigramme, les fiches de poste, la gestion des responsabilités et la cartographie BPMN, plutôt que de développer quatre systèmes indépendants.
+Cette étape ne doit pas être une dépendance pour créer ou gérer une affectation.
 
-## Une dernière question de conception
+## 11. Principes de conception non négociables
 
-Il y a deux façons de concevoir les quatre responsabilités de chaque poste :
+1. La structure organisationnelle est définie par les postes et les fonctions, pas par les personnes.
+2. Un poste regroupe une ou plusieurs fonctions.
+3. Une personne est affectée à un poste, jamais directement à une fonction.
+4. Toutes les fonctions du poste sont sélectionnées par défaut dans une nouvelle affectation.
+5. Les fonctions non exercées peuvent être décochées dans cette affectation.
+6. La sélection est propre à chaque affectation et à son périmètre/période.
+7. Une fonction a un seul responsable par périmètre et période.
+8. Le RACI décrit les contributions opérationnelles, sans se substituer à la responsabilité de fonction.
+9. Les affectations et responsabilités conservent leur historique.
+10. Les diagnostics signalent les incohérences sans correction automatique.
+11. Les liens BPMN/RACI sont conservés et complétés sans dupliquer les référentiels.
 
-- **Option A – Responsabilités métier :** elles décrivent les grands domaines dont le poste est responsable. Exemple : développer le portefeuille clients, piloter les POC, gérer les partenariats.
-- **Option B – Responsabilités de management :** elles distinguent systématiquement la stratégie, le pilotage, la réalisation et le contrôle.
+## 12. Découpage fonctionnel
 
-Je privilégierais nettement **l'option A**, avec les responsabilités adaptées à chaque poste. Les fonctions de management, de pilotage et de contrôle sont intégrées lorsqu'elles correspondent réellement à sa mission.
+### Étape 1 — Fondations
+- Poste regroupant plusieurs fonctions.
+- Affectations organisationnelles avec sélection des fonctions.
+- Affectations projet nominatives avec sélection indépendante des fonctions.
+- Dates, historique et pourcentages projet.
+- Fiche individuelle consolidée.
 
-Cela évite d'avoir des fiches de poste artificiellement standardisées et permet de conserver une organisation lisible.
+### Étape 2 — Diagnostics
+- Couverture des fonctions.
+- Unicité des responsables.
+- Chevauchements et périodes sans responsable.
+- Taux de couverture des postes.
+- Cumul des quotités projet.
+- Diagnostics globaux et par projet.
+
+### Étape 3 — BPMN/RACI
+- Correspondances fonctions / activités BPMN.
+- Correspondances postes / lanes.
+- Contrôles de cohérence entre organisation et processus.
+- Lecture complémentaire des responsabilités opérationnelles RACI.
+
+## 13. Critères d'acceptation fonctionnels
+
+- Un poste peut regrouper plusieurs fonctions.
+- Une affectation référence un poste et une personne ; elle ne référence pas directement une fonction comme objet d'affectation.
+- Toutes les fonctions du poste sont cochées par défaut à la création d'une affectation.
+- L'utilisateur peut décocher les fonctions non exercées.
+- Deux affectations de la même personne peuvent avoir des sélections différentes.
+- Une fonction ne peut pas avoir deux responsables simultanés dans le même périmètre.
+- Une fonction peut avoir des responsables différents dans l'organisation générale et dans des projets distincts.
+- Les affectations projet comportent une période et un pourcentage.
+- Le cumul projet d'une personne ne dépasse pas 100 % sur une même période.
+- Les modifications de fiches de poste ne changent pas silencieusement les affectations existantes.
+- Les diagnostics sont consultables globalement et par projet.
+- Les contributions RACI restent distinctes de la responsabilité portée par l'affectation.
