@@ -1,238 +1,292 @@
-# V0.10 — Refonte UX de l'administration et des fonctions organisationnelles
+# V0.10 — Administration, fiches de poste et responsabilités organisationnelles
 
-**Statut :** cadrage UX et préparation de l'implémentation.
-**Branche de référence du chantier :** `planning/admin-ux-v0.10`.
-**Socle de stabilisation :** V0.8 stabilisée. La V0.10 reprend les acquis backend et les écrans déjà développés ; elle ne relance pas leur conception métier.
+**Branche de référence :** `planning/admin-ux-v0.10`  
+**Dépôt :** `kaneos00/ovh-bpmn-tool`  
+**Statut :** spécification de préparation et cible d'implémentation, intégrant l'Évolution 2.  
+**Socle :** V0.8 stabilisée. Aucun déploiement n'est autorisé sans validation explicite.
 
-## 1. Décision de cadrage
+## 1. Objectif V0.10
 
-La V0.10 porte prioritairement sur l'expérience utilisateur (UX/UI) des fonctions d'administration, d'organisation permanente et d'organisation projet.
+La V0.10 doit fournir une administration cohérente de l'organisation générale et de l'organisation des projets, en réutilisant les modules existants `Organization` et `JobArchitecture`.
 
-Le backend est déjà substantiellement développé sur cette branche :
-- module Organization : postes permanents, affectations datées, intérims, hiérarchie, historique, endpoints de consultation et de gestion ;
-- module JobArchitecture : fiches de fonction structurées, missions, sections d'activités, compétences, postes projet, mappings vers acteurs RACI et activités BPMN, diagnostics de cohérence ;
-- raccordement optionnel d'un rôle projet à un poste permanent ;
-- endpoints dédiés et contrôles d'accès existants ;
-- premières interfaces : organigramme, gestion des postes, fiches de fonction et postes projet.
+La cible métier est décrite dans [la fiche fonctionnelle de l'Évolution 2](../functional/modele-organisation-responsabilites-activites.md).
 
-**Conséquence :** ne pas engager de refonte backend par défaut. Toute évolution API, modèle ou migration devra être justifiée par un blocage UX démontré, un défaut fonctionnel constaté ou un besoin métier validé. Préférer l'adaptation des écrans et l'orchestration des API existantes.
+La V0.10 ne peut plus être considérée comme une simple refonte UX sans impact backend : l'analyse du code confirme des écarts structurels par rapport au besoin validé. Les évolutions de modèle, d'API et de migration ci-dessous font donc partie du périmètre de préparation V0.10. Elles restent à concevoir et à valider avant toute implémentation.
 
-## 2. Principes UX
+## 2. Principes métier à respecter
 
-1. Organiser les écrans selon les tâches de l'utilisateur et non selon les noms des modules techniques.
-2. Distinguer visuellement et fonctionnellement l'administration générale de l'administration d'un projet.
-3. Rendre le contexte courant évident à tout moment : organisation globale ou projet sélectionné.
-4. Conserver une seule source de vérité par objet métier ; les vues transverses sont des projections.
-5. Éviter les écrans CRUD isolés qui obligent l'administrateur à comprendre l'architecture interne.
-6. Préférer des parcours guidés : liste → détail → modification → confirmation → retour à la liste.
-7. Montrer les relations utiles dans le contexte : poste ↔ titulaire ↔ fiche de poste ; rôle projet ↔ poste permanent éventuel ↔ membres affectés ↔ RACI ↔ activités BPMN.
-8. Expliquer les états et anomalies en langage métier : poste vacant, intérim en cours, rôle non affecté, acteur RACI non associé, mapping d'activité obsolète.
-9. Préserver les droits actuels côté API ; masquer ou désactiver les actions dans l'interface ne remplace jamais le contrôle backend.
-10. Préserver les routes profondes existantes ou fournir des redirections explicites.
+1. Un poste regroupe plusieurs fonctions.
+2. Une personne est affectée à un poste, jamais directement à une fonction.
+3. Chaque affectation précise les fonctions du poste effectivement exercées.
+4. Toutes les fonctions du poste sont sélectionnées par défaut à la création ; l'utilisateur peut en décocher.
+5. La sélection est indépendante pour chaque affectation, notamment entre l'organisation générale et les différents projets.
+6. Une fonction a un responsable unique pour un périmètre et une période donnés.
+7. Le RACI décrit les contributions opérationnelles et ne remplace pas l'affectation de responsabilité.
+8. Les affectations projet ont une période et un pourcentage ; le cumul projet d'une personne est plafonné à 100 % sur toute période qui se chevauche.
+9. Les données historiques ne sont pas modifiées silencieusement.
+10. Les diagnostics identifient les incohérences sans les corriger automatiquement.
 
-## 3. Architecture UX cible
+## 3. Architecture fonctionnelle UX cible
 
 ### 3.1 Administration générale
 
-Un espace unique, accessible depuis la navigation principale, avec un accueil qui donne accès à quatre domaines :
-
-- **Utilisateurs et accès** : comptes, statut, accès globaux et accès aux projets.
-- **Organisation** : organigramme, postes permanents, affectations et intérims.
-- **Fiches de poste** : référentiel des fiches, missions, activités habituelles et compétences.
-- **Portefeuille de projets** : projets, responsables, membres et accès.
-
-Les processus communs et la gouvernance transverse restent accessibles selon leurs fonctions existantes ; ils ne doivent pas être mélangés à l'administration des personnes.
+- **Utilisateurs et accès** : comptes, statut, accès globaux et accès projets.
+- **Organisation** : organigramme, postes permanents, titulaires, périodes et intérims.
+- **Fiches de poste** : poste et fonctions qui le composent, activités et compétences de référence.
+- **Affectations** : affectations organisationnelles, fonctions exercées et historique.
+- **Portefeuille de projets** : projets, membres, accès et organisation projet.
 
 ### 3.2 Administration d'un projet
 
-Dans le contexte d'un projet sélectionné, proposer une navigation cohérente :
+- Vue d'ensemble.
+- Membres et accès.
+- Organisation du projet : postes/rôles projet, rattachement éventuel à un poste permanent, affectations nominatives, périodes et pourcentages.
+- Fonctions exercées dans chaque affectation.
+- Acteurs et RACI.
+- Processus, activités et correspondances organisationnelles.
 
-- **Vue d'ensemble** : informations essentielles et alertes utiles.
-- **Membres et accès** : personnes autorisées et droits projet.
-- **Organisation du projet** : rôles/postes projet, rattachement éventuel à un poste permanent et affectations nominatives.
-- **Acteurs et RACI** : acteurs du projet et responsabilités sur les activités.
-- **Processus** : processus, activités, ressources documentées et variantes.
-
-Un rôle projet reste distinct d'un rôle d'accès applicatif. Un poste permanent peut servir de référence à un rôle projet, mais le rôle projet peut aussi être spécifique.
+Un rôle/poste projet est distinct d'un rôle d'accès applicatif. Il peut être rattaché à un poste permanent de référence ou être spécifique au projet. Il doit pouvoir représenter plusieurs fonctions lorsque le poste de référence en comporte plusieurs.
 
 ## 4. Parcours UX prioritaires
 
 ### Parcours A — Administrer l'organisation permanente
 
 1. Ouvrir Administration > Organisation.
-2. Consulter l'organigramme avec recherche, filtres et indicateurs de vacance/intérim.
-3. Sélectionner un poste pour ouvrir son panneau de détail.
-4. Consulter sa fiche, son rattachement hiérarchique et l'historique des titulaires.
-5. Créer/modifier un poste ou gérer une affectation depuis ce contexte.
-6. Revenir à l'organigramme sans perdre le contexte de recherche.
+2. Consulter l'organigramme et la liste des postes.
+3. Sélectionner un poste et consulter son détail.
+4. Consulter la fiche de poste et les fonctions qui la composent.
+5. Consulter le titulaire, les dates et l'historique.
+6. Créer/modifier le poste ou gérer une affectation depuis ce contexte.
 
-Écrans à concevoir :
-- vue organigramme ;
-- liste tabulaire des postes avec filtres ;
-- panneau ou page détail d'un poste ;
-- formulaire de création/édition ;
-- dialogue d'affectation et d'intérim avec dates explicites.
+### Parcours B — Administrer une fiche de poste
 
-### Parcours B — Administrer les fiches de poste
+1. Rechercher un poste ou une fiche.
+2. Ouvrir la fiche de référence du poste.
+3. Ajouter, retirer ou ordonner les fonctions qui composent le poste.
+4. Consulter les missions, activités descriptives et compétences des fonctions.
+5. Prévisualiser la fiche et afficher les alertes de complétude.
+6. Voir les affectations concernées lorsqu'une composition de poste évolue.
 
-1. Accéder au référentiel des fiches.
-2. Rechercher une fiche par code, intitulé ou mission.
-3. Ouvrir une fiche structurée avec sections clairement identifiées.
-4. Modifier les informations, missions, sections d'activités et compétences.
-5. Prévisualiser la fiche dans sa présentation finale.
-6. Identifier clairement les champs incomplets et les informations de validation documentaire.
+La fiche de poste décrit le référentiel théorique ; elle ne porte ni les titulaires ni les sélections propres aux affectations.
 
-La V0.10 doit améliorer la lisibilité de l'éditeur existant ; le workflow de validation/publication et les exports Word/PDF restent hors périmètre sauf décision dédiée.
+### Parcours C — Affecter une personne dans l'organisation générale
 
-### Parcours C — Construire l'organisation d'un projet
+1. Sélectionner le poste.
+2. Choisir la personne et la période.
+3. Afficher toutes les fonctions du poste sélectionnées par défaut.
+4. Décocher les fonctions non exercées dans cette affectation.
+5. Enregistrer et conserver l'historique.
+6. Afficher les éventuelles alertes de couverture ou de responsabilité unique.
 
-1. Sélectionner un projet ; son nom reste visible.
-2. Consulter les rôles projet existants.
-3. Créer ou modifier un rôle projet.
-4. Choisir éventuellement un poste permanent de référence.
-5. Définir les compétences applicables et les activités concernées.
-6. Associer les acteurs RACI existants.
-7. Affecter explicitement les membres du projet.
-8. Consulter les diagnostics de cohérence et traiter les éléments incomplets.
+### Parcours D — Organiser un projet et affecter ses membres
 
-Le parcours doit distinguer clairement :
-- rôle projet ;
-- poste permanent de référence ;
-- membre du projet ;
-- acteur RACI ;
-- responsabilité RACI ;
-- activité BPMN.
+1. Sélectionner un projet ; son contexte reste visible.
+2. Consulter ou créer le poste/rôle projet.
+3. Le rattacher éventuellement à un poste permanent.
+4. Définir les fonctions du poste projet si celui-ci est spécifique, ou reprendre celles du poste de référence.
+5. Affecter un membre du projet au poste.
+6. Sélectionner toutes les fonctions par défaut, puis décocher celles non exercées.
+7. Définir les dates et le pourcentage de mobilisation.
+8. Vérifier le cumul des affectations projet de la personne.
+9. Consulter les diagnostics et les liens BPMN/RACI sans confondre ces objets.
 
-### Parcours D — Comprendre les responsabilités d'une personne
+### Parcours E — Consulter la fiche individuelle
 
-Depuis l'espace personnel, présenter :
-- poste permanent et période d'affectation ;
-- éventuel intérim ;
-- rôles projet explicitement attribués ;
-- responsabilités RACI explicites ;
-- liens vers les projets, processus et activités concernés.
+Présenter dans une vue consolidée :
+- postes et affectations organisationnels ;
+- fonctions exercées dans chaque affectation ;
+- projets et postes projet ;
+- fonctions exercées par projet ;
+- périodes, pourcentages et historique ;
+- alertes utiles.
 
-Ne pas déduire une responsabilité RACI du seul poste permanent ou d'une fiche de poste.
+Cette vue est une projection des données de référence, pas une nouvelle source de vérité.
 
-## 5. Audit UX initial — constats sur les écrans existants
+## 5. Audit UX initial et écrans existants
 
-Les premiers écrans existent déjà sur la branche V0.10. Ils constituent une base à améliorer, pas des maquettes à remplacer systématiquement.
+Les écrans de la branche sont une base à faire évoluer, pas à remplacer systématiquement.
 
-| Écran / composant existant | Constat initial | Travail UX à mener |
+| Écran / composant | Base existante | Évolution attendue |
 |---|---|---|
-| `OrganizationAdminLayout` | Navigation latérale globale avec plusieurs rubriques ; les notions Organisation, Postes et Fiches de fonction sont juxtaposées. | Regrouper les rubriques sous des domaines cohérents ; clarifier le contexte global/projet ; réduire les entrées concurrentes. |
-| `OrganizationStructure` | Organigramme interactif et détail sélectionné déjà présents. | Améliorer recherche, lisibilité, navigation dans les niveaux, vacance/intérim, détail et actions contextuelles. |
-| `OrganizationPositions` | Gestion des postes avec grille, sélection multiple et actions d'affectation. | Clarifier les actions de masse, filtres, statuts, historique et formulaire de gestion d'une affectation. |
-| `JobFunctions` | Éditeur de fiche structuré avec mission, sections et compétences. | Repenser la hiérarchie visuelle, la navigation dans une fiche longue, l'édition inline/assistée et la prévisualisation. |
-| `ProjectJobPositions` | Écran riche : rôles projet, compétences, RACI, activités et diagnostics. | Réduire la densité ; séparer configuration du rôle, affectations, mappings et diagnostics en étapes ou onglets compréhensibles. |
-| Routes `/organization/*` | Routes globales et routes dédiées coexistent ; certaines rubriques ont des points d'entrée distincts. | Définir une arborescence canonique, gérer les alias et tester les liens profonds. |
+| `OrganizationAdminLayout` | Navigation administration | Clarifier les domaines organisation, fiches de poste, affectations et projets |
+| `OrganizationStructure` | Organigramme interactif | Afficher composition des postes, titulaires et alertes |
+| `OrganizationPositions` | Grille postes, titulaires et dates | Accéder à la fiche de poste et aux fonctions rattachées |
+| `JobFunctions` | Éditeur de fonctions, activités et compétences | Conserver le référentiel de fonction ; permettre de composer une fiche de poste multi-fonctions |
+| `ProjectJobPositions` | Postes projet, compétences, RACI, activités et diagnostics | Distinguer poste projet, affectation nominative et sélection des fonctions |
+| Fiche individuelle | À confirmer / compléter | Vue consolidée des affectations globales et projet |
 
-Cet audit est une première lecture du code. Il ne remplace pas une recette visuelle en situation réelle ni des tests avec utilisateurs.
+## 6. Impacts backend et modèle de données requis
 
-## 6. Livrables UX et ordre de réalisation
+### 6.1 Poste permanent → fonctions
 
-### UX-0 — Inventaire et cartographie
+Dans l'état examiné, `OrganizationPosition.functionId` est une référence unique et facultative. Elle ne permet pas de composer un poste avec plusieurs fonctions.
 
-- inventorier toutes les routes, pages, composants, actions et permissions ;
-- associer chaque fonctionnalité existante à une destination UX cible ;
-- relever les doublons de navigation, incohérences de libellés et écrans trop denses ;
-- cartographier les appels API utilisés par chaque parcours ;
-- identifier les états vides, erreurs, chargements et cas sans permission.
+Prévoir une relation plusieurs-à-plusieurs, par exemple `organization_position_functions`, avec :
+- `positionId` ;
+- `functionId` ;
+- ordre d'affichage ;
+- métadonnées.
 
-**Livrable :** matrice routes/fonctions/API/droits et backlog UX priorisé.
+La contrainte d'unicité du couple poste/fonction et les clés étrangères doivent être assurées en base.
 
-### UX-1 — Architecture de navigation
+L'ancien `functionId` doit être migré dans cette relation avant toute suppression éventuelle. La suppression de la colonne historique n'interviendra qu'après migration, vérification des consommateurs et période de compatibilité.
 
-- définir les entrées Administration générale et Administration projet ;
-- définir les menus et sous-menus ;
-- rendre le contexte courant persistant ;
-- définir les breadcrumbs et liens de retour ;
-- préserver les routes utiles et prévoir les redirections.
+### 6.2 Affectation organisationnelle → fonctions exercées
 
-**Livrable :** arborescence cible et maquette filaire de navigation.
+`OrganizationAssignment` gère déjà la personne, le poste, les dates, l'intérim et l'historique, mais ne mémorise pas les fonctions exercées.
 
-### UX-2 — Organisation permanente
+Prévoir une table de liaison, par exemple `organization_assignment_functions`, entre l'affectation et les fonctions sélectionnées.
 
-- organigramme et liste synchronisés ;
-- recherche et filtres ;
-- panneau détail de poste ;
-- historique et intérims lisibles ;
-- création, modification et affectation contextualisées.
+Règles :
+- toutes les fonctions rattachées au poste sont insérées par défaut à la création ;
+- les fonctions décochées ne sont pas enregistrées comme exercées ;
+- chaque affectation possède sa sélection propre ;
+- une fonction sélectionnée doit obligatoirement appartenir au poste ;
+- les modifications de composition du poste ne mettent pas à jour silencieusement les affectations existantes.
 
-**Livrable :** parcours complet organisation permanente.
+### 6.3 Poste projet et affectation nominative projet
 
-### UX-3 — Fiches de poste
+Dans l'état examiné, `ProjectJobPosition` porte un `functionId` obligatoire et un rattachement facultatif à `OrganizationPosition`. Le modèle crée actuellement un poste projet à partir d'une fonction.
 
-- liste/recherche des fiches ;
-- présentation détaillée et édition structurée ;
-- sections d'activités et compétences plus faciles à parcourir ;
-- prévisualisation et états de complétude.
+Cette structure ne correspond pas à un poste projet pouvant regrouper plusieurs fonctions et être ensuite attribué à une personne.
 
-**Livrable :** parcours complet de gestion d'une fiche.
+La cible doit séparer :
+- le poste/rôle projet (définition du poste dans le projet, avec rattachement éventuel à un poste permanent et composition fonctionnelle) ;
+- l'affectation nominative projet (personne, poste projet, projet, période, pourcentage) ;
+- les fonctions exercées dans cette affectation.
 
-### UX-4 — Organisation projet et RACI
+Prévoir une entité d'affectation projet dédiée si aucune entité équivalente n'existe dans la branche intégrée. Une branche distincte `feat/project-member-job-position-assignment` a été identifiée antérieurement ; elle doit être auditée avant de recréer une capacité déjà développée.
 
-- vue d'ensemble des rôles projet ;
-- assistant ou formulaire en étapes pour créer/configurer un rôle ;
-- rattachement facultatif à un poste permanent ;
-- affectations nominatives explicites ;
-- onglets ou panneaux distincts pour compétences, RACI, activités et diagnostics ;
-- accès direct aux activités BPMN et aux éléments à corriger.
+Le poste projet rattaché à un poste permanent doit pouvoir reprendre la composition fonctionnelle de ce poste. Un poste projet spécifique peut définir sa propre composition. Dans les deux cas, la sélection des fonctions exercées est enregistrée dans l'affectation nominative, pas dans la définition du poste.
 
-**Livrable :** parcours complet d'administration d'un rôle projet.
+### 6.4 Responsabilité unique et contrôles temporels
 
-### UX-5 — Espace personnel
+Le backend doit vérifier, de façon transactionnelle :
+- une seule personne responsable d'une fonction par périmètre et période ;
+- absence de chevauchement de responsabilités contradictoires ;
+- cumul des pourcentages projet inférieur ou égal à 100 % par personne sur chaque période ;
+- cohérence entre fonctions sélectionnées et composition du poste ;
+- conservation de l'historique.
 
-- synthèse claire des affectations et responsabilités ;
-- séparation des responsabilités explicites et informations de rattachement ;
-- filtres par projet et liens de navigation.
+Les contrôles ne doivent pas être uniquement front-end.
 
-**Livrable :** parcours de consultation personnelle.
+### 6.5 Diagnostics
 
-### UX-6 — Harmonisation et qualité
+Prévoir des diagnostics globaux et par projet :
+- fonctions sans poste ;
+- fonctions de poste sans titulaire responsable ;
+- responsabilité en doublon ;
+- périodes sans responsable ;
+- taux de couverture des fonctions par affectation ;
+- postes avec sélection de fonctions anormalement faible ;
+- dépassement de charge projet ;
+- écarts entre référentiel organisationnel et BPMN/RACI dans une étape ultérieure.
 
-- composants visuels cohérents ;
-- accessibilité clavier et contrastes ;
-- responsive ;
-- états de chargement, erreur, vide et accès refusé ;
-- tests de régression des parcours et routes.
+Les seuils d'alerte de couverture restent à valider. Les diagnostics ne corrigent pas les données.
 
-## 7. Contraintes techniques
+## 7. Réutilisation des composants existants
 
-- Réutiliser les endpoints existants de Organization et JobArchitecture.
-- Ne pas recréer d'API si les endpoints existants suffisent.
-- Ne pas introduire de nouvelles tables pour résoudre un problème de présentation.
-- Toute évolution de contrat API doit être documentée et justifiée par un cas d'usage UX.
-- Les autorisations restent vérifiées côté backend.
-- Les écrans transverses consomment les données des modules propriétaires ; pas de duplication des référentiels.
-- Les identifiants de mappings RACI/BPMN doivent rester stables.
-- Conserver la notion métier unique **Activité** ; les libellés historiques ou noms techniques BPMN ne doivent pas réintroduire une entité métier « Tâche ».
+À conserver et faire évoluer :
+- module `Organization` ;
+- module `JobArchitecture` ;
+- `JobFunction` et son contenu descriptif ;
+- `OrganizationPosition`, `OrganizationAssignment`, `OrganizationPositionRelation` ;
+- `ProjectJobPosition` et le lien `organizationPositionId` ;
+- référentiels de compétences et mappings BPMN/RACI existants, après vérification de leur sémantique.
 
-## 8. Critères d'acceptation V0.10
+Ne pas créer un référentiel parallèle des fonctions, personnes ou projets. Les vues transverses consomment les données des modules propriétaires.
 
-La refonte UX est recevable lorsque :
-- l'utilisateur comprend immédiatement s'il administre l'organisation globale ou un projet ;
-- chaque fonction existante a une place unique et identifiable ;
-- les parcours A à E peuvent être exécutés sans connaître les noms des modules techniques ;
-- l'organisation permanente, les rôles projet et les accès restent distincts ;
-- l'utilisateur peut comprendre les affectations, intérims et responsabilités sans ambiguïté ;
-- les diagnostics RACI/BPMN sont compréhensibles et actionnables ;
-- aucune fonctionnalité existante n'est perdue ;
-- les routes profondes et permissions sont testées ;
-- aucune migration ou modification backend non nécessaire n'est introduite ;
-- les tests frontend et les tests de non-régression sont verts.
+## 8. Migrations et compatibilité
 
-## 9. Hors périmètre
+La stratégie de migration doit être additive et préserver les données :
 
-- Refonte du modèle organisationnel ou du moteur RACI.
-- Réécriture des API et migrations déjà opérationnelles.
-- Gestion RH complète, paie ou données RH sensibles.
-- Workflow complet d'approbation/publication des fiches et exports documentaires.
-- Refonte du Viewer/Modeler BPMN.
-- Déploiement sans validation explicite.
+1. Créer les associations poste permanent/fonctions.
+2. Reprendre les valeurs historiques de `OrganizationPosition.functionId`.
+3. Créer les associations poste projet/fonctions et reprendre les `ProjectJobPosition.functionId`.
+4. Ajouter les associations affectation/fonctions et initialiser les affectations existantes avec les fonctions actuellement connues.
+5. Créer ou intégrer l'affectation nominative projet et ses fonctions sélectionnées.
+6. Conserver les périodes, intérims, relations hiérarchiques, membres, RACI et mappings BPMN.
+7. Ne supprimer les anciennes colonnes qu'après validation des données, des services et des écrans.
 
-## 10. Prochaine action
+Avant toute migration, inventorier les consommateurs SQL/TypeORM, les DTO, les endpoints, les seeds, les tests et les écrans. Exécuter les migrations sur une base représentative et vérifier les données reprises.
 
-Commencer par UX-0 : établir la cartographie complète des routes, composants, permissions et API sur cette branche. Puis produire les maquettes filaires de navigation et des cinq écrans principaux avant de modifier les composants.
+La stratégie de photographie/versionnement du contenu de poste pour préserver le sens historique des affectations doit être tranchée avant l'implémentation.
 
-Ne pas créer une nouvelle branche de développement avant d'avoir confirmé la base V0.8 stabilisée à utiliser pour l'implémentation V0.10. La branche `planning/admin-ux-v0.10` reste le support du cadrage et des travaux UX préparatoires.
+## 9. Séquencement de réalisation V0.10
+
+### Lot 0 — Audit et conception
+- audit de la branche d'affectation projet existante ;
+- inventaire des références à `functionId` et des consommateurs ;
+- validation du schéma cible et des règles temporelles ;
+- plan de migration et de compatibilité.
+
+### Lot 1 — Fiches de poste multi-fonctions
+- association poste permanent/fonctions ;
+- composition et ordre des fonctions dans la fiche ;
+- migration des liens existants ;
+- tests de non-régression.
+
+### Lot 2 — Affectations organisationnelles
+- sélection des fonctions dans `OrganizationAssignment` ;
+- sélection complète par défaut ;
+- possibilité de décocher ;
+- contrôles de responsabilité unique ;
+- conservation de l'historique.
+
+### Lot 3 — Affectations projet
+- poste projet multi-fonctions et rattachement au poste permanent ;
+- affectation nominative d'un membre ;
+- sélection indépendante des fonctions ;
+- périodes et pourcentages ;
+- contrôle de cumul à 100 %.
+
+### Lot 4 — Fiche individuelle et diagnostics
+- vue consolidée ;
+- couverture et unicité ;
+- chevauchements et périodes sans responsable ;
+- diagnostics globaux et par projet.
+
+### Lot 5 — Rapprochement BPMN/RACI
+- fonctions ↔ activités/tâches BPMN ;
+- postes ↔ lanes ;
+- cohérence des responsabilités et acteurs RACI ;
+- validations humaines des correspondances.
+
+## 10. Critères d'acceptation V0.10
+
+- Un poste permanent peut regrouper plusieurs fonctions.
+- Un poste projet peut reprendre plusieurs fonctions d'un poste permanent ou porter une composition spécifique.
+- Une affectation porte sur un poste et une personne, pas sur une fonction seule.
+- Toutes les fonctions du poste sont sélectionnées par défaut à la création de l'affectation.
+- L'utilisateur peut décocher les fonctions non exercées.
+- Les sélections sont indépendantes entre affectations organisationnelles et projets.
+- Une fonction ne possède qu'un responsable par périmètre et période.
+- Les affectations projet ont des dates et un pourcentage.
+- Le cumul projet d'une personne ne dépasse pas 100 % sur une même période.
+- Les modifications de fiche de poste ne modifient pas silencieusement les affectations historiques.
+- Les diagnostics sont compréhensibles, non destructifs et disponibles globalement et par projet.
+- Les responsabilités RACI restent distinctes des responsabilités de fonction.
+- Les fonctionnalités existantes et les données BPMN/RACI ne régressent pas.
+
+## 11. Contraintes UX et techniques
+
+- Navigation distincte entre administration générale et administration projet.
+- Le contexte global/projet est visible.
+- Parcours liste → détail → modification → confirmation.
+- Contrôle des permissions côté backend.
+- Réutilisation du DataGrid commun validé ; pas de grille métier parallèle.
+- Identifiants de mappings BPMN/RACI stables.
+- Pas de déploiement sans validation explicite.
+- Toute migration ou modification backend doit être liée aux besoins validés de l'Évolution 2 ; le principe antérieur « pas de refonte backend par défaut » ne doit pas empêcher les changements structurels nécessaires ici.
+
+## 12. Hors périmètre explicite
+
+- Paie et gestion RH complète.
+- Déduction automatique des responsabilités depuis le RACI.
+- Création ou modification automatique des processus BPMN à partir des fiches de poste.
+- Correction automatique des incohérences détectées.
+- Déploiement sans accord explicite.
+
+## 13. Prochaine action
+
+Réaliser le Lot 0 : auditer `feat/project-member-job-position-assignment`, inventorier les consommateurs de `functionId`, puis proposer le schéma cible et le plan de migration détaillé. Ne modifier aucun code ni schéma avant validation de ce plan.
