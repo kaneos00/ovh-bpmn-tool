@@ -4,41 +4,24 @@ import csv, json, os, subprocess, sys
 from datetime import datetime, timezone
 
 REPO = os.environ["GH_REPO"]
-BASE = "stable/v0.8"
+SAFE_BASES = ("stable/v0.8", "planning/admin-ux-v0.9", "planning/admin-ux-v0.10")
 MODE = os.environ.get("CLEANUP_MODE", "preview")
 CONFIRMATION = os.environ.get("CLEANUP_CONFIRMATION", "")
-# Scope volontairement figé sur les 20 branches explicitement autorisées par l'utilisateur.
-# Les critères de sécurité sont recalculés à chaque exécution ; aucune autre branche
-# devenue candidate entre-temps ne sera ajoutée automatiquement.
+# Lot 2 : quatre branches redondantes, comparées aux références conservées V0.8/V0.9/V0.10.
+# Toute la sélection doit rester candidate lors du contrôle final ; sinon aucune suppression.
 AUTHORIZED_BRANCHES = {
-    "feat/demo-organisation-processes",
-    "feat/documented-source-personal-data",
-    "feat/evolutions-44-54-modeler-safety",
-    "feat/explorer-navigation-indicators",
-    "feat/issue-72-recherche-unifiee",
-    "feat/v2-organization-mockup-ui",
-    "feature/bpmn-hierarchical-navigation",
-    "feature/raci-v0.5",
-    "feature/raci-viewer-fix",
-    "fix/check-7-8-tree-breadcrumb-2026-10-25",
-    "fix/check-point-2-panels-gateway-colors-2026-10-24",
-    "fix/v2.2-check-6-14-2026-10-25",
-    "fix/v2.2-check-6-14-final-2026-10-25",
-    "fix/v2.2-checks-1-14-final-2026-10-25",
-    "fix/viewer-left-explorer-2026-10-22",
-    "integration/v08-home-dashboard-job-position",
-    "refactor/v2.5-explorer-performance",
-    "test/v2.2-regression-suite-2026-10-24",
-    "v2.4",
-    "work/v2.2-check-validation-2026-10-23",
+    "feat/issue-129-fiche-de-poste",
+    "feat/organisation-permanente-raci-bpmn",
+    "feat/organization-chart-acting-ux",
+    "feat/project-level-documented-information",
 }
 
 PROTECTED_EXACT = {
     "main", "stable/v0.8", "V0.1", "V0.2", "V0.3", "V0.4",
     "V0.5", "V0.6", "V0.7", "V0.8",
     "work/v0.8-reusable-datagrid", "feat/shared-ag-grid-component",
-    "feat/project-level-documented-information", "feat/issue-129-documentary-registry",
-    "feat/documented-information-shared-datagrid", "feat/issue-129-fiche-de-poste",
+    "feat/issue-129-documentary-registry",
+    "feat/documented-information-shared-datagrid",
     "feat/job-functions-positions-ag-grid-poc", "feat/job-functions-positions-module",
     "fix-v08-issue169-current", "fix/recette-v0.8-viewer-navigation",
     "reference/it-company-resettable", "planning/admin-ux-v0.10",
@@ -75,11 +58,12 @@ def classify(name, used):
     sha = run(["git", "rev-parse", f"refs/remotes/origin/{name}"], check=False)
     if not sha:
         return "MISSING", "Branche absente ou non récupérable"
-    code = subprocess.run(["git", "merge-base", "--is-ancestor", sha, f"origin/{BASE}"],
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
-    if code == 0:
-        return "DELETE_CANDIDATE", f"Tête déjà intégrée dans {BASE}, aucune PR ouverte dépendante"
-    return "REVIEW_NOT_IN_STABLE", f"Tête non intégrée dans {BASE}"
+    for base in SAFE_BASES:
+        code = subprocess.run(["git", "merge-base", "--is-ancestor", sha, f"origin/{base}"],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
+        if code == 0:
+            return "DELETE_CANDIDATE", f"Tête déjà représentée dans {base}, aucune PR ouverte dépendante"
+    return "REVIEW_NOT_IN_REFERENCES", "Tête non intégrée dans les références conservées V0.8, V0.9 ou V0.10"
 
 def main():
     run(["git", "fetch", "--no-tags", "origin", f"+refs/heads/*:refs/remotes/origin/*"])
@@ -99,12 +83,12 @@ def main():
         candidates = [r for r in rows if r["classification"] == "DELETE_CANDIDATE"]
         lines = [
             "# Prévisualisation du nettoyage des branches", "",
-            f"- Dépôt : {REPO}", f"- Référence : {BASE}",
+            f"- Dépôt : {REPO}", f"- Références de conservation : {", ".join(SAFE_BASES)}",
             f"- Généré (UTC) : {datetime.now(timezone.utc).isoformat()}",
             f"- Branches contrôlées : **{len(rows)}**",
             f"- Candidates actuelles : **{len(candidates)}**", "",
             "> Prévisualisation en lecture seule : aucune branche n'a été modifiée ou supprimée.",
-            "> Une candidate doit être intégrée dans stable/v0.8 et ne doit être utilisée par aucune PR ouverte.",
+            "> Une candidate doit être déjà représentée dans au moins une référence V0.8/V0.9/V0.10 et ne doit être utilisée par aucune PR ouverte.",
             "", "## Candidates à examiner", "",
         ]
         if candidates:
