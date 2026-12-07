@@ -20,6 +20,7 @@ PROTECTED_EXACT = {
     "main", "stable/v0.8", "V0.1", "V0.2", "V0.3", "V0.4",
     "V0.5", "V0.6", "V0.7", "V0.8",
     "work/v0.8-reusable-datagrid", "feat/shared-ag-grid-component",
+    "planning/admin-ux-v0.9",
     "feat/issue-129-documentary-registry",
     "feat/documented-information-shared-datagrid",
     "feat/job-functions-positions-ag-grid-poc", "feat/job-functions-positions-module",
