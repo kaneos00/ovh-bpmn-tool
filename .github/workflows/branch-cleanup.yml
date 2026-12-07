@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "preview = aucun changement ; delete = suppression des 20 branches préautorisées encore sûres"
+        description: "preview = aucun changement ; delete = suppression des 4 branches redondantes préautorisées encore sûres"
         type: choice
         required: true
         default: preview
