@@ -7,7 +7,31 @@ REPO = os.environ["GH_REPO"]
 BASE = "stable/v0.8"
 MODE = os.environ.get("CLEANUP_MODE", "preview")
 CONFIRMATION = os.environ.get("CLEANUP_CONFIRMATION", "")
-REQUESTED = os.environ.get("CLEANUP_BRANCHES", "")
+# Scope volontairement figé sur les 20 branches explicitement autorisées par l'utilisateur.
+# Les critères de sécurité sont recalculés à chaque exécution ; aucune autre branche
+# devenue candidate entre-temps ne sera ajoutée automatiquement.
+AUTHORIZED_BRANCHES = {
+    "feat/demo-organisation-processes",
+    "feat/documented-source-personal-data",
+    "feat/evolutions-44-54-modeler-safety",
+    "feat/explorer-navigation-indicators",
+    "feat/issue-72-recherche-unifiee",
+    "feat/v2-organization-mockup-ui",
+    "feature/bpmn-hierarchical-navigation",
+    "feature/raci-v0.5",
+    "feature/raci-viewer-fix",
+    "fix/check-7-8-tree-breadcrumb-2026-10-25",
+    "fix/check-point-2-panels-gateway-colors-2026-10-24",
+    "fix/v2.2-check-6-14-2026-10-25",
+    "fix/v2.2-check-6-14-final-2026-10-25",
+    "fix/v2.2-checks-1-14-final-2026-10-25",
+    "fix/viewer-left-explorer-2026-10-22",
+    "integration/v08-home-dashboard-job-position",
+    "refactor/v2.5-explorer-performance",
+    "test/v2.2-regression-suite-2026-10-24",
+    "v2.4",
+    "work/v2.2-check-validation-2026-10-23",
+}
 
 PROTECTED_EXACT = {
     "main", "stable/v0.8", "V0.1", "V0.2", "V0.3", "V0.4",
@@ -102,9 +126,7 @@ def main():
 
     if MODE != "delete" or CONFIRMATION != "DELETE BRANCHES":
         raise SystemExit("Confirmation incorrecte ou mode invalide. Aucune suppression effectuée.")
-    requested = sorted(set(x.strip() for x in REQUESTED.replace(",", "\n").splitlines() if x.strip()))
-    if not requested:
-        raise SystemExit("Aucune branche sélectionnée. Aucune suppression effectuée.")
+    requested = sorted(AUTHORIZED_BRANCHES)
     by_name = {r["branch"]: r for r in rows}
     rejected = []
     for name in requested:
@@ -115,7 +137,7 @@ def main():
             rejected.append(f"{name}: refusée ({row['classification']}) — {row['reason']}")
     if rejected:
         raise SystemExit("Précontrôle refusé ; aucune suppression effectuée:\n- " + "\n- ".join(rejected))
-    print(f"Précontrôle réussi : {len(requested)} branche(s).")
+    print(f"Précontrôle réussi : {len(requested)} branche(s) autorisées et toujours candidates.")
     for name in requested:
         run(["gh", "api", "--method", "DELETE", f"repos/{REPO}/git/refs/heads/{name}"])
         print(f"SUPPRIMÉE : {name}")
