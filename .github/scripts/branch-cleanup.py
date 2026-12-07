@@ -81,9 +81,10 @@ def main():
             w.writeheader()
             w.writerows(rows)
         candidates = [r for r in rows if r["classification"] == "DELETE_CANDIDATE"]
+        safe_bases_label = ", ".join(SAFE_BASES)
         lines = [
             "# Prévisualisation du nettoyage des branches", "",
-            f"- Dépôt : {REPO}", f"- Références de conservation : {", ".join(SAFE_BASES)}",
+            f"- Dépôt : {REPO}", f"- Références de conservation : {safe_bases_label}",
             f"- Généré (UTC) : {datetime.now(timezone.utc).isoformat()}",
             f"- Branches contrôlées : **{len(rows)}**",
             f"- Candidates actuelles : **{len(candidates)}**", "",
