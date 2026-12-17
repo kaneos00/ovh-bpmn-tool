@@ -30,10 +30,10 @@ Ce document est la source de vérité pour choisir une base de développement, d
 
 ## Rôle de `main` — hors trajectoire applicative
 
-- **HEAD vérifié :** `f35078eed92dc0210a7a2626a74f54f50281bdfe` (7 décembre 2026).
+- **HEAD vérifié :** `7586d471f3becbc138713baaa9ffbd185a50f7ca` (17 décembre 2026, après mise à jour documentaire).
 - **Statut :** branche administrative et documentaire, protégée et conservée comme branche par défaut du dépôt.
 - **Statut applicatif :** obsolète comme base de développement, de recette et de déploiement de KHI Flow.
-- **Pourquoi :** la comparaison GitHub avec `stable/v0.8` est divergente : `main` contient 150 commits propres, tandis que `stable/v0.8` contient 2 968 commits absents de `main`. Leur ancêtre commun est `d63b2a9b3b8f17b0119fb3e564669286e3914d83`.
+- **Pourquoi :** la comparaison GitHub avec `stable/v0.8` est divergente : `main` contient 153 commits propres, tandis que `stable/v0.8` contient 2 968 commits absents de `main`. Leur ancêtre commun est `d63b2a9b3b8f17b0119fb3e564669286e3914d83`.
 - **Consigne :** ne pas ajouter de fonctionnalités applicatives sur `main`, ne pas la choisir comme base de reprise et ne pas la déployer. La conserver pour les documents de gouvernance, l'inventaire et le nettoyage contrôlé des branches.
 - **Important :** cette qualification ne signifie pas que la branche Git `main` doit être supprimée ou renommée. Elle reste protégée et nécessaire aux opérations de maintenance du dépôt.
 
