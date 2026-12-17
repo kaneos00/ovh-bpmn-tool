@@ -1,52 +1,68 @@
 # Références de branches et règles de reprise
 
-Ce document est la source de vérité pour choisir une base de développement ou de comparaison. En cas de doute, ne pas comparer des branches sur la seule base de leur nom ou de leur date : vérifier le commit exact.
+Dernière vérification : 17 décembre 2026.  
+Ce document est la source de vérité pour choisir une base de développement, de comparaison ou de déploiement. Les noms et dates des branches ne suffisent pas : toujours vérifier le SHA.
 
-## V0.8 consolidée — référence historique validée
+## Décision de référence
 
-- **Branche canonique :** `feat/process-creation-metadata`
-- **Commit de référence enregistré le 19 novembre 2026 :** `93aff50b1bfd5763cc7cef78db0f553eccae3bb2`
-- **Intégration tableau de bord + fiches de poste :** `061f6bd99426c83dfefae8ee814fcaadfcbbd735`
-- **Statut :** référence consolidée validée pour l'audit de régression V0.8 et la reprise des fonctionnalités V0.8.
+### Référence applicative V0.8
 
-Le commit de référence doit être réévalué explicitement lorsqu'une nouvelle référence est validée. Ne pas supposer que le déplacement de la tête de branche change rétroactivement le commit de référence.
+- **Branche canonique :** `stable/v0.8`
+- **Commit exact :** `958289f29bd39aaeb230b110416b065d1c5e2130`
+- **Date du commit :** 28 novembre 2026
+- **Dernier commit :** `test(grid): cover shared grid wrapper passthrough`
+- **Rôle :** base stable de référence pour la reprise applicative V0.8, les audits de régression et les comparaisons fonctionnelles.
+- **CI observée sur ce SHA :** les workflows `Validate` et `Frontend regression tests` exécutés le 1er décembre 2026 sont terminés avec succès. Cela ne vaut pas recette fonctionnelle complète ni preuve de déploiement.
 
-## Ancienne branche V0.8 — OBSOLÈTE
+**Pour toute reprise applicative issue de la V0.8, partir de `stable/v0.8` et vérifier que son HEAD correspond toujours au SHA ci-dessus.** Si la branche avance, actualiser ce document après vérification des changements et de la CI.
 
-- **Branche :** `V0.8`
-- **Dernier commit historique identifié avant marquage :** `2fd7abc5bf7fe16d4920d599b36d1d43b3f897b5`
-- **Statut :** obsolète, conservée uniquement pour consultation de l'historique.
-- **Interdictions :** ne pas l'utiliser comme base de développement, de déploiement, de comparaison ou d'audit de régression.
+### Ancienne référence `feat/process-creation-metadata`
 
-Un fichier `OBSOLETE.md` est également présent sur cette branche pour rendre son statut visible depuis GitHub.
+- **Commit historique :** `93aff50b1bfd5763cc7cef78db0f553eccae3bb2`
+- **Statut :** ancienne étape de la lignée V0.8, remplacée par `stable/v0.8`.
+- **Comparaison vérifiée :** `stable/v0.8` descend de ce commit et contient 261 commits supplémentaires. Le commit `93aff50` est l'ancêtre commun retourné par GitHub.
+- **Consigne :** ne plus utiliser cette branche comme référence courante ; la conserver uniquement pour retrouver l'étape historique.
 
-## Règles obligatoires pour toute intervention future
+### Ancienne branche `V0.8`
 
-1. **Identifier la cible réelle.** Relever le dépôt, la branche, le commit exact et, pour un audit de l'instance, le commit réellement déployé. Ne jamais déduire la branche déployée du nom de domaine ou de la branche la plus récente.
-2. **Choisir la référence par son nom ET son SHA.** Pour l'audit V0.8, utiliser la référence canonique ci-dessus, jamais la branche historique `V0.8`.
-3. **Ne jamais comparer à une branche homonyme obsolète.** Si une référence est ambiguë, interrompre la comparaison et vérifier le présent document et les commits.
-4. **Auditer les comportements, pas les volumes de diff.** Une différence de fichiers ou de commits ne prouve pas une régression. Chaque régression doit être étayée par le comportement de référence, le comportement courant et les fichiers/tests concernés.
-5. **Protéger les comportements explicitement sanctuarisés.** En particulier, ne pas modifier le comportement de zoom du Viewer sans autorisation explicite et conserver ses tests de non-régression.
-6. **Éviter les mélanges de générations.** Les travaux V3 restent distincts de la reprise V0.8, sauf demande explicite d'intégration.
-7. **Pas de déploiement implicite.** Un audit ou une correction sur branche ne vaut jamais autorisation de fusion ou de déploiement. CI verte avant toute proposition de déploiement.
+- **Statut :** obsolète, conservée pour l'historique.
+- **Consigne :** ne pas l'utiliser comme base de développement, de comparaison, de recette ou de déploiement.
 
-## Contrôle préalable obligatoire
+## Rôle de `main` — hors trajectoire applicative
 
-Avant chaque comparaison ou portage :
-- confirmer la branche cible et son SHA ;
-- confirmer la référence et son SHA ;
-- confirmer que les deux appartiennent à la même lignée fonctionnelle attendue ;
-- lire les commits/PR intermédiaires et identifier les changements intentionnels ;
-- consigner les résultats et les incertitudes avant toute modification.
+- **HEAD vérifié :** `f35078eed92dc0210a7a2626a74f54f50281bdfe` (7 décembre 2026).
+- **Statut :** branche administrative et documentaire, protégée et conservée comme branche par défaut du dépôt.
+- **Statut applicatif :** obsolète comme base de développement, de recette et de déploiement de KHI Flow.
+- **Pourquoi :** la comparaison GitHub avec `stable/v0.8` est divergente : `main` contient 150 commits propres, tandis que `stable/v0.8` contient 2 968 commits absents de `main`. Leur ancêtre commun est `d63b2a9b3b8f17b0119fb3e564669286e3914d83`.
+- **Consigne :** ne pas ajouter de fonctionnalités applicatives sur `main`, ne pas la choisir comme base de reprise et ne pas la déployer. La conserver pour les documents de gouvernance, l'inventaire et le nettoyage contrôlé des branches.
+- **Important :** cette qualification ne signifie pas que la branche Git `main` doit être supprimée ou renommée. Elle reste protégée et nécessaire aux opérations de maintenance du dépôt.
 
-## Branches examinées le 19 novembre 2026 — ne pas confondre avec la référence V0.8
+## Autres lignées — à ne pas confondre
 
-- `planning/admin-ux-v0.9` au commit `d5f3b2f61a3a7ac61eca798695bec10178294ae8` : branche distincte, issue de la lignée V3/architecture d'administration. Sa comparaison avec la référence V0.8 est divergente : ancêtre commun `8138ffe3d06ce6d011d0ce44b5520282dd50ff63`, 122 commits propres à cette branche et 189 commits de la référence non présents dans cette branche. **Ne pas la présenter comme une évolution directe de la V0.8 consolidée.**
-- `v3` au commit `d372f644922581728794516345a1308d4c78a84e` : branche V3 séparée. À traiter selon sa propre lignée et ses objectifs, sans la mélanger à la V0.8.
-- Ces informations décrivent l'état Git constaté ; elles ne prouvent pas quelle branche/quel SHA est effectivement déployé dans Coolify.
+| Branche | État vérifié | Usage |
+|---|---|---|
+| `v3` | HEAD `d372f644922581728794516345a1308d4c78a84e`, 28 octobre 2026 | Lignée applicative V3 distincte ; ne remplace pas automatiquement V0.8. |
+| `release/v3-freeze-2026-10-28` | branche de gel V3 du 28 octobre 2026 | Repère historique de la V3, pas la base de reprise V0.8. |
+| `release/v2.2-reference-2026-10-24` | référence V2.2 historique | À consulter pour les comportements validés de cette génération, pas comme branche courante V0.8. |
+| `feat/organisation-permanente-raci-bpmn` | lignée divergente | Chantier organisationnel à auditer et porter explicitement ; ne pas supposer qu'il est intégré à `stable/v0.8`. |
+| `planning/admin-ux-v0.10` | lignée divergente de planification | Documents et travaux V0.10 à examiner séparément ; ne pas la traiter comme une version stable publiée. |
 
-Pour tout audit de l'instance `ovh-bpmn.vps-yma.ovh`, identifier d'abord le SHA réellement injecté dans le build ou la révision sélectionnée dans Coolify. Le nom de domaine, le nom d'une branche candidate et la dernière CI verte ne constituent pas une preuve du commit déployé.
+## Règles obligatoires
 
-## Attention au guide de déploiement Coolify historique
+1. **Base applicative par défaut :** `stable/v0.8`, jamais `main`, `V0.8` ou `feat/process-creation-metadata`.
+2. **Toujours consigner le SHA exact** de la branche source et de la branche cible avant une comparaison ou un portage.
+3. **Ne pas confondre** une branche de travail, une branche stable, une branche de gouvernance, une branche de gel et une version déployée.
+4. **Déploiement :** identifier le SHA réellement configuré dans Coolify. Le nom de domaine, le nom de branche et une CI verte ne prouvent pas le commit déployé.
+5. **CI :** vérifier les workflows requis sur le SHA candidat avant toute fusion ou proposition de déploiement.
+6. **Aucune fusion ni aucun déploiement implicite :** une analyse ou une correction documentaire ne vaut pas autorisation de fusion ou de déploiement.
+7. **Pas de mélange de générations :** tout portage depuis V2, V3, V0.10 ou une branche divergente doit être explicite, justifié par les fonctionnalités et accompagné de tests.
 
-Le guide `deploy/coolify/README.md` consulté sur la branche candidate indique encore `feature/v2-workspace-views` comme branche de démonstration. Cette branche pointe sur `059d5803f18d1f4319a4261bc812ba3c4d01f893` (13 octobre 2026). Cette indication est historique et ne permet pas d'identifier la branche réellement configurée aujourd'hui dans Coolify. Ne pas l'utiliser comme preuve de la version déployée.
+## Contrôle préalable à toute reprise
+
+- confirmer le dépôt et la branche cible ;
+- relever le SHA exact de `stable/v0.8` ;
+- vérifier les commits et PR propres à la branche de travail ;
+- comparer les fonctionnalités et les tests, pas seulement le nombre de commits ;
+- identifier les éventuelles fonctionnalités présentes uniquement dans d'autres lignées ;
+- vérifier la CI ;
+- identifier séparément le SHA réellement déployé sur Coolify.
