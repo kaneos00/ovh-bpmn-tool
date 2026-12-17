@@ -108,3 +108,12 @@ CREATE TRIGGER organization_position_acyclic_guard
   ON organization_position_relations
   FOR EACH ROW
   EXECUTE FUNCTION enforce_organization_position_acyclic();
+
+-- Nullable bridge reserved for the next additive JobArchitecture integration.
+-- Existing project roles remain valid and project-specific when this value is NULL.
+ALTER TABLE project_job_positions
+  ADD COLUMN IF NOT EXISTS "organizationPositionId" uuid
+  REFERENCES organization_positions(id) ON DELETE RESTRICT;
+CREATE INDEX IF NOT EXISTS project_job_positions_organization_position_idx
+  ON project_job_positions ("organizationPositionId")
+  WHERE "organizationPositionId" IS NOT NULL;
