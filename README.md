@@ -1,4 +1,8 @@
-> **AVERTISSEMENT — BRANCHES :** l’ancienne branche `V0.8` est **OBSOLÈTE** et ne doit plus servir de base. La référence V0.8 consolidée est `feat/process-creation-metadata` au commit `93aff50b1bfd5763cc7cef78db0f553eccae3bb2`. Lire [BRANCH-BASELINES.md](./BRANCH-BASELINES.md) avant toute comparaison, reprise ou déploiement.
+> **RÉFÉRENCE APPLICATIVE :** utiliser `stable/v0.8` au commit `958289f29bd39aaeb230b110416b065d1c5e2130` (28/11/2026), après vérification du SHA courant.
+>
+> **`main` est obsolète comme base applicative** : elle est conservée uniquement pour la gouvernance et la maintenance documentaire/technique du dépôt. Ne pas y développer ni déployer KHI Flow.
+>
+> L'ancienne branche `V0.8` et l'étape `feat/process-creation-metadata` ne sont plus les références courantes. Lire [BRANCH-BASELINES.md](./BRANCH-BASELINES.md) avant toute reprise, comparaison ou déploiement.
 
 # BPMN Manager with bpmn-js
 
