@@ -180,7 +180,7 @@ export class OrganizationFunctionLaneMappingService {
            FROM job_functions jobFunction
            JOIN organization_position_functions profileFunction
              ON profileFunction."functionId" = jobFunction.id
-          WHERE jobFunction.id = $1 AND function.active = TRUE
+          WHERE jobFunction.id = $1 AND jobFunction.active = TRUE
           LIMIT 1`,
         [functionId],
       );
