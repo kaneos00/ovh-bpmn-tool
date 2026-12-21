@@ -107,7 +107,7 @@ export class OrganizationFunctionLaneMappingService {
     await this.assertProcessAccess(projectId, resourceId, headers, false);
     const [{ version, laneIds }, mappings] = await Promise.all([
       this.publishedLanes(resourceId),
-      this.db.query<FunctionLaneMappingRow>(
+      this.db.query<FunctionLaneMappingRow[]>(
         `SELECT mapping.id, mapping."resourceId", mapping."functionId",
                 jobFunction.code AS "functionCode", jobFunction.name AS "functionName",
                 mapping."laneId", mapping.status, mapping.note,
