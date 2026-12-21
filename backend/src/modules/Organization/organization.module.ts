@@ -35,7 +35,15 @@ import { OrganizationFunctionLaneMappingService } from './organizationFunctionLa
     OrganizationFunctionAssignmentController,
     OrganizationFunctionLaneMappingController,
   ],
-  providers: [OrganizationService, OrganizationFunctionAssignmentService, OrganizationFunctionLaneMappingService],
-  exports: [OrganizationService, OrganizationFunctionAssignmentService, OrganizationFunctionLaneMappingService],
+  providers: [
+    OrganizationService,
+    OrganizationFunctionAssignmentService,
+    OrganizationFunctionLaneMappingService,
+  ],
+  exports: [
+    OrganizationService,
+    OrganizationFunctionAssignmentService,
+    OrganizationFunctionLaneMappingService,
+  ],
 })
 export class OrganizationModule {}
