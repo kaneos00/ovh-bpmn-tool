@@ -5,13 +5,26 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { ProjectMemberRole } from '../../ProjectContext/infrastructure/entities/projectMember.ormEntity';
-import { ProjectResourceAccessService } from '../../ProjectContext/projectResourceAccess.service';
-import { ContentStatusEnum } from '../../ResourceContext/shared/types/Content';
-import { extractBpmnLaneIds } from '../../JobArchitecture/infrastructure/bpmnActivityIds';
+import { ProjectMemberRole } from '../ProjectContext/infrastructure/entities/projectMember.ormEntity';
+import { ProjectResourceAccessService } from '../ProjectContext/projectResourceAccess.service';
+import { ContentStatusEnum } from '../ResourceContext/shared/types/Content';
+import { extractBpmnLaneIds } from '../JobArchitecture/infrastructure/bpmnActivityIds';
 
 type RequestHeaders = Record<string, string | undefined>;
 type MappingStatus = 'mapped' | 'to_map' | 'not_applicable';
+
+type FunctionLaneMappingRow = {
+  id: string;
+  resourceId: string;
+  functionId: string | null;
+  functionCode: string | null;
+  functionName: string | null;
+  laneId: string | null;
+  status: MappingStatus;
+  note: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
 
 @Injectable()
 export class OrganizationFunctionLaneMappingService {
@@ -86,7 +99,7 @@ export class OrganizationFunctionLaneMappingService {
     await this.assertProcessAccess(projectId, resourceId, headers, false);
     const [{ version, laneIds }, mappings] = await Promise.all([
       this.publishedLanes(resourceId),
-      this.db.query(
+      this.db.query<FunctionLaneMappingRow>(
         `SELECT mapping.id, mapping."resourceId", mapping."functionId",
                 jobFunction.code AS "functionCode", jobFunction.name AS "functionName",
                 mapping."laneId", mapping.status, mapping.note,
