@@ -88,18 +88,18 @@ export class OrganizationFunctionLaneMappingService {
       this.publishedLanes(resourceId),
       this.db.query(
         `SELECT mapping.id, mapping."resourceId", mapping."functionId",
-                function.code AS "functionCode", function.name AS "functionName",
+                jobFunction.code AS "functionCode", jobFunction.name AS "functionName",
                 mapping."laneId", mapping.status, mapping.note,
                 mapping."createdAt", mapping."updatedAt"
            FROM organization_function_lane_mappings mapping
-           LEFT JOIN job_functions function ON function.id = mapping."functionId"
+           LEFT JOIN job_functions jobFunction ON jobFunction.id = mapping."functionId"
           WHERE mapping."resourceId" = $1
-          ORDER BY function.name NULLS LAST, mapping."laneId" NULLS LAST`,
+          ORDER BY jobFunction.name NULLS LAST, mapping."laneId" NULLS LAST`,
         [resourceId],
       ),
     ]);
     const registeredLaneIds = new Set(
-      mappings.filter((item) => item.laneId).map((item) => item.laneId),
+      mappings.filter((item) => item.laneId && (item.status === 'mapped' || item.status === 'not_applicable')).map((item) => item.laneId),
     );
     const mappedFunctionIds = new Set(
       mappings.filter((item) => item.functionId && item.status === 'mapped')
@@ -176,11 +176,11 @@ export class OrganizationFunctionLaneMappingService {
 
     if (functionId) {
       const functions = await this.db.query(
-        `SELECT function.id
-           FROM job_functions function
+        `SELECT jobFunction.id
+           FROM job_functions jobFunction
            JOIN organization_position_functions profileFunction
-             ON profileFunction."functionId" = function.id
-          WHERE function.id = $1 AND function.active = TRUE
+             ON profileFunction."functionId" = jobFunction.id
+          WHERE jobFunction.id = $1 AND function.active = TRUE
           LIMIT 1`,
         [functionId],
       );
