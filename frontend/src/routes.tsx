@@ -40,7 +40,15 @@ async function requireGlobalAdmin({ request }: { request: Request }) {
 }
 
 
-const organizationSections = new Set(['overview', 'projects', 'processes', 'governance']);
+const organizationSections = new Set([
+  'overview',
+  'projects',
+  'processes',
+  'governance',
+  'functions',
+  'profiles',
+  'assignments',
+]);
 
 async function requireOrganizationSection(args: {
   request: Request;
@@ -99,6 +107,21 @@ export const routes = [
         // Legacy alias: the canonical user directory is /organization/users.
         path: '/organization/accounts',
         loader: redirectLegacyAccounts,
+      },
+      {
+        path: '/organization/functions',
+        loader: requireGlobalAdmin,
+        lazy: () => import('./Containers/JobFunctions'),
+      },
+      {
+        path: '/organization/profiles',
+        loader: requireGlobalAdmin,
+        lazy: () => import('./Containers/OrganizationProfiles'),
+      },
+      {
+        path: '/organization/assignments',
+        loader: requireGlobalAdmin,
+        lazy: () => import('./Containers/OrganizationAssignments'),
       },
       {
         path: '/organization/:section',
