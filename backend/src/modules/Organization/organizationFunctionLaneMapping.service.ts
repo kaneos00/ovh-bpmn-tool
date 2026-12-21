@@ -26,6 +26,19 @@ type FunctionLaneMappingRow = {
   updatedAt: Date;
 };
 
+type FunctionLaneMappingRow = {
+  id: string;
+  resourceId: string;
+  functionId: string | null;
+  functionCode: string | null;
+  functionName: string | null;
+  laneId: string | null;
+  status: MappingStatus;
+  note: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
 @Injectable()
 export class OrganizationFunctionLaneMappingService {
   constructor(
