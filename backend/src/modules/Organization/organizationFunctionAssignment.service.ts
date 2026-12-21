@@ -15,6 +15,7 @@ type FunctionSelection = {
 };
 
 @Injectable()
+// prettier-ignore
 export class OrganizationFunctionAssignmentService {
   constructor(
     private readonly db: DataSource,
