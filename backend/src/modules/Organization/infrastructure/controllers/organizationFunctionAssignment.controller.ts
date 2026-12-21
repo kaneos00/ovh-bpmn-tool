@@ -17,6 +17,7 @@ type RequestHeaders = Record<string, string | undefined>;
 
 @Controller('organization')
 @UseAcl([UserGroup.Admin])
+// prettier-ignore
 export class OrganizationFunctionAssignmentController {
   constructor(private readonly organization: OrganizationFunctionAssignmentService) {}
 
