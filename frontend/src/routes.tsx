@@ -40,15 +40,8 @@ async function requireGlobalAdmin({ request }: { request: Request }) {
 }
 
 
-const organizationSections = new Set([
-  'overview',
-  'projects',
-  'processes',
-  'governance',
-  'functions',
-  'profiles',
-  'assignments',
-]);
+const organizationSections = new Set(['overview', 'projects', 'processes', 'governance']);
+['functions', 'profiles', 'assignments'].forEach(section => organizationSections.add(section));
 
 async function requireOrganizationSection(args: {
   request: Request;
