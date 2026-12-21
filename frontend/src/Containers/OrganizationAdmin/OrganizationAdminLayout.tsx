@@ -4,7 +4,15 @@ import { useNavigate } from 'react-router-dom';
 import { WorkspacePageLayout } from '../../Components/GenericComponents/WorkspacePageLayout/WorkspacePageLayout';
 import { Breadcrumbs, type BreadcrumbItem } from '../../Components/GenericComponents/Breadcrumbs/Breadcrumbs';
 
-export type OrganizationAdminSection = 'overview' | 'users' | 'projects' | 'processes' | 'governance';
+export type OrganizationAdminSection =
+  | 'overview'
+  | 'users'
+  | 'functions'
+  | 'profiles'
+  | 'assignments'
+  | 'projects'
+  | 'processes'
+  | 'governance';
 
 type OrganizationAdminLayoutProps = {
   activeSection: OrganizationAdminSection;
@@ -16,6 +24,9 @@ type OrganizationAdminLayoutProps = {
 const navigation: Array<{ key: OrganizationAdminSection; label: string; icon: string }> = [
   { key: 'overview', label: 'Vue d’ensemble', icon: '▦' },
   { key: 'users', label: 'Utilisateurs', icon: '♙' },
+  { key: 'functions', label: 'Fonctions', icon: 'ƒ' },
+  { key: 'profiles', label: 'Fiches de poste', icon: '▤' },
+  { key: 'assignments', label: 'Affectations', icon: '↔' },
   { key: 'projects', label: 'Projets', icon: '▣' },
   { key: 'processes', label: 'Processus', icon: '⌘' },
   { key: 'governance', label: 'Acteurs et RACI', icon: '⬡' },
