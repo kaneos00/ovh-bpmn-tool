@@ -16,7 +16,9 @@ type RequestHeaders = Record<string, string | undefined>;
 
 @Controller('projects/:projectId/organization-function-lane-mappings')
 export class OrganizationFunctionLaneMappingController {
-  constructor(private readonly mappings: OrganizationFunctionLaneMappingService) {}
+  constructor(
+    private readonly mappings: OrganizationFunctionLaneMappingService,
+  ) {}
 
   @Get()
   @UseAcl()
@@ -32,7 +34,8 @@ export class OrganizationFunctionLaneMappingController {
   @UseAcl([UserGroup.RW])
   create(
     @Param('projectId') projectId: string,
-    @Body() body: {
+    @Body()
+    body: {
       resourceId?: string;
       functionId?: string | null;
       laneId?: string | null;
