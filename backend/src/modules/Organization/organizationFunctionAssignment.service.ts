@@ -272,10 +272,12 @@ export class OrganizationFunctionAssignmentService {
       throw new BadRequestException('note must be text or null');
     }
 
-    const rawFunctions = Array.isArray(input.functions)
-      ? input.functions as FunctionSelection[]
+    const rawFunctions: FunctionSelection[] | null = Array.isArray(input.functions)
+      ? (input.functions as FunctionSelection[])
       : Array.isArray(input.functionIds)
-        ? (input.functionIds as unknown[]).map(functionId => ({ functionId }))
+        ? (input.functionIds as unknown[]).map(
+            (functionId): FunctionSelection => ({ functionId }),
+          )
         : null;
     if (!rawFunctions || rawFunctions.length === 0) {
       throw new BadRequestException('Select at least one function for the assignment');
