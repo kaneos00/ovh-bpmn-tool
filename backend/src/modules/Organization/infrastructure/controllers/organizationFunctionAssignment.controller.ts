@@ -15,9 +15,9 @@ import { OrganizationFunctionAssignmentService } from '../../organizationFunctio
 
 type RequestHeaders = Record<string, string | undefined>;
 
+// prettier-ignore
 @Controller('organization')
 @UseAcl([UserGroup.Admin])
-// prettier-ignore
 export class OrganizationFunctionAssignmentController {
   constructor(private readonly organization: OrganizationFunctionAssignmentService) {}
 
