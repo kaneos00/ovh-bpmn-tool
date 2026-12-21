@@ -14,8 +14,8 @@ type FunctionSelection = {
   endDate?: unknown;
 };
 
-@Injectable()
 // prettier-ignore
+@Injectable()
 export class OrganizationFunctionAssignmentService {
   constructor(
     private readonly db: DataSource,
