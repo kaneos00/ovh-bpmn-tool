@@ -24,7 +24,10 @@ import { OrganizationFunctionAssignmentService } from './organizationFunctionAss
       JobFunctionTypeOrmEntity,
     ]),
   ],
-  controllers: [OrganizationController, OrganizationFunctionAssignmentController],
+  controllers: [
+    OrganizationController,
+    OrganizationFunctionAssignmentController,
+  ],
   providers: [OrganizationService, OrganizationFunctionAssignmentService],
   exports: [OrganizationService, OrganizationFunctionAssignmentService],
 })
