@@ -61,7 +61,6 @@ describe('extractBpmnActivityIds', () => {
   });
 });
 
-
 describe('extractBpmnLaneIds', () => {
   it('extracts lane IDs without confusing pools, processes or activities', () => {
     const ids = extractBpmnLaneIds(`<?xml version="1.0"?>
@@ -101,12 +100,16 @@ describe('extractBpmnLaneIds', () => {
   });
 
   it('rejects malformed XML', () => {
-    expect(() => extractBpmnLaneIds('<definitions><process></definitions>'))
-      .toThrow('not well-formed XML');
+    expect(() =>
+      extractBpmnLaneIds('<definitions><process></definitions>'),
+    ).toThrow('not well-formed XML');
   });
 
   it('returns an empty set when the process has no lanes', () => {
-    expect([...extractBpmnLaneIds('<definitions><process id="Process_1"/></definitions>')])
-      .toEqual([]);
+    expect([
+      ...extractBpmnLaneIds(
+        '<definitions><process id="Process_1"/></definitions>',
+      ),
+    ]).toEqual([]);
   });
 });
