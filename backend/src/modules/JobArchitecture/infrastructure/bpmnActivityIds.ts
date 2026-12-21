@@ -69,7 +69,6 @@ export function extractBpmnActivityIds(xml: string): Set<string> {
   return ids;
 }
 
-
 /**
  * Extracts stable BPMN lane IDs from XML. Lane IDs are distinct from pool,
  * process and activity IDs and are used for organization-function mappings.
