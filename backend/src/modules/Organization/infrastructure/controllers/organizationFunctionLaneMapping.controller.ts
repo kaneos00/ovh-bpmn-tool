@@ -9,7 +9,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { UseAcl } from '../../../../shared-kernel/modules/acl/infrastructure/acl.decorator';
-import { UserGroup } from '../../../shared-kernel/utils/UserGroup';
+import { UserGroup } from '../../../../shared-kernel/utils/UserGroup';
 import { OrganizationFunctionLaneMappingService } from '../organizationFunctionLaneMapping.service';
 
 type RequestHeaders = Record<string, string | undefined>;
