@@ -2,6 +2,23 @@
 -- job profiles group functions; dated assignments select one or more functions.
 -- Legacy permanent-position tables remain in place for compatibility during migration.
 
+-- Refuse an ambiguous legacy mapping rather than arbitrarily assigning one
+-- shared reference function to a single job profile.
+DO $
+BEGIN
+  IF EXISTS (
+    SELECT 1
+    FROM organization_positions
+    WHERE "functionId" IS NOT NULL
+    GROUP BY "functionId"
+    HAVING COUNT(*) > 1
+  ) THEN
+    RAISE EXCEPTION
+      'V0.9 migration blocked: a legacy job function is linked to multiple organization positions; resolve the profile mapping before retrying';
+  END IF;
+END $;
+
+
 CREATE TABLE IF NOT EXISTS organization_position_functions (
   id uuid DEFAULT uuid_generate_v4() NOT NULL PRIMARY KEY,
   "createdBy" varchar(64) NOT NULL DEFAULT 'system',
