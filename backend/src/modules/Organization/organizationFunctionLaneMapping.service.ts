@@ -34,8 +34,14 @@ export class OrganizationFunctionLaneMappingService {
   ) {}
 
   private text(value: unknown, field: string, max = 255): string {
-    if (typeof value !== 'string' || !value.trim() || value.trim().length > max) {
-      throw new BadRequestException(`${field} is required and must be at most ${max} characters`);
+    if (
+      typeof value !== 'string' ||
+      !value.trim() ||
+      value.trim().length > max
+    ) {
+      throw new BadRequestException(
+        `${field} is required and must be at most ${max} characters`,
+      );
     }
     return value.trim();
   }
@@ -85,7 +91,9 @@ export class OrganizationFunctionLaneMappingService {
       };
     } catch (error) {
       throw new BadRequestException(
-        error instanceof Error ? error.message : 'Published BPMN content could not be parsed',
+        error instanceof Error
+          ? error.message
+          : 'Published BPMN content could not be parsed',
       );
     }
   }
@@ -112,10 +120,17 @@ export class OrganizationFunctionLaneMappingService {
       ),
     ]);
     const registeredLaneIds = new Set(
-      mappings.filter((item) => item.laneId && (item.status === 'mapped' || item.status === 'not_applicable')).map((item) => item.laneId),
+      mappings
+        .filter(
+          (item) =>
+            item.laneId &&
+            (item.status === 'mapped' || item.status === 'not_applicable'),
+        )
+        .map((item) => item.laneId),
     );
     const mappedFunctionIds = new Set(
-      mappings.filter((item) => item.functionId && item.status === 'mapped')
+      mappings
+        .filter((item) => item.functionId && item.status === 'mapped')
         .map((item) => item.functionId),
     );
     const laneRows = [...laneIds].map((laneId) => ({
@@ -143,13 +158,17 @@ export class OrganizationFunctionLaneMappingService {
       publishedVersion: version,
       mappings,
       diagnostics: {
-        lanesWithoutFunction: laneRows.filter((item) => item.status === 'without_function'),
+        lanesWithoutFunction: laneRows.filter(
+          (item) => item.status === 'without_function',
+        ),
         functionsWithoutLane,
         staleLaneMappings,
         counts: {
           lanes: laneIds.size,
           mappedFunctions: mappedFunctionIds.size,
-          lanesWithoutFunction: laneRows.filter((item) => item.status === 'without_function').length,
+          lanesWithoutFunction: laneRows.filter(
+            (item) => item.status === 'without_function',
+          ).length,
           functionsWithoutLane: functionsWithoutLane.length,
           staleLaneMappings: staleLaneMappings.length,
         },
@@ -169,13 +188,24 @@ export class OrganizationFunctionLaneMappingService {
     headers: RequestHeaders,
   ) {
     const resourceId = this.text(input.resourceId, 'resourceId', 36);
-    const userId = await this.assertProcessAccess(projectId, resourceId, headers, true);
+    const userId = await this.assertProcessAccess(
+      projectId,
+      resourceId,
+      headers,
+      true,
+    );
     const status = (input.status ?? 'mapped') as MappingStatus;
     if (!['mapped', 'to_map', 'not_applicable'].includes(status)) {
-      throw new BadRequestException('status must be mapped, to_map or not_applicable');
+      throw new BadRequestException(
+        'status must be mapped, to_map or not_applicable',
+      );
     }
-    const functionId = input.functionId == null ? null : this.text(input.functionId, 'functionId', 36);
-    const laneId = input.laneId == null ? null : this.text(input.laneId, 'laneId');
+    const functionId =
+      input.functionId == null
+        ? null
+        : this.text(input.functionId, 'functionId', 36);
+    const laneId =
+      input.laneId == null ? null : this.text(input.laneId, 'laneId');
     const hasFunction = Boolean(functionId);
     const hasLane = Boolean(laneId);
     if (
@@ -198,13 +228,17 @@ export class OrganizationFunctionLaneMappingService {
         [functionId],
       );
       if (!functions.length) {
-        throw new NotFoundException('Active function linked to a job profile not found');
+        throw new NotFoundException(
+          'Active function linked to a job profile not found',
+        );
       }
     }
     if (laneId) {
       const { laneIds } = await this.publishedLanes(resourceId);
       if (!laneIds.has(laneId)) {
-        throw new BadRequestException('The lane ID was not found in the latest published BPMN content');
+        throw new BadRequestException(
+          'The lane ID was not found in the latest published BPMN content',
+        );
       }
     }
     try {
@@ -247,7 +281,9 @@ export class OrganizationFunctionLaneMappingService {
         RETURNING id`,
       [mappingId, resourceId],
     );
-    if (!rows.length) throw new NotFoundException('Function/lane mapping not found');
+    if (!rows.length) {
+      throw new NotFoundException('Function/lane mapping not found');
+    }
     return { deleted: true };
   }
 }
