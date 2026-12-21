@@ -239,7 +239,11 @@ export const Component = () => {
           {assignmentsQuery.isLoading && <Typography level="body-sm">Chargement…</Typography>}
           {assignmentsQuery.isError && <Alert color="danger">Impossible de charger les affectations.</Alert>}
           {assignments.map(assignment => {
-            const active = !assignment.endDate || assignment.endDate >= today();
+            const upcoming = assignment.startDate > today();
+            const active = !upcoming && (!assignment.endDate || assignment.endDate >= today());
+            let statusLabel = 'Terminée';
+            if (upcoming) statusLabel = 'À venir';
+            else if (active) statusLabel = 'En cours';
             return (
               <Card key={assignment.id} variant="outlined" sx={{ gap: 1 }}>
                 <Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{ sm: 'center' }} justifyContent="space-between" gap={1}>
@@ -254,7 +258,7 @@ export const Component = () => {
                   </Box>
                   <Stack direction="row" gap={1} alignItems="center">
                     <Chip color={active ? 'success' : 'neutral'} variant="soft">
-                      {active ? 'En cours' : 'Terminée'}
+                      {statusLabel}
                     </Chip>
                     {active && (
                       <Button
