@@ -130,9 +130,11 @@ export const Component = () => {
   );
 
   const toggleFunction = (id: string, checked: boolean) => {
-    setFunctionIds(current => checked
-      ? current.includes(id) ? current : [...current, id]
-      : current.filter(item => item !== id));
+    setFunctionIds(current => {
+      if (!checked) return current.filter(item => item !== id);
+      if (current.includes(id)) return current;
+      return [...current, id];
+    });
   };
 
   const assignments = assignmentsQuery.data ?? [];
