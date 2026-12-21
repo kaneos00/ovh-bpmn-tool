@@ -293,6 +293,7 @@ export class OrganizationFunctionAssignmentService {
       const functionEnd = selection.endDate === undefined || selection.endDate === null || selection.endDate === ''
         ? null : this.date(selection.endDate, `functions[${index}].endDate`);
       if (functionStart && functionStart < startDate) throw new BadRequestException('A function period cannot start before its assignment');
+      if (endDate && functionStart && functionStart > endDate) throw new BadRequestException('A function period cannot start after its assignment ends');
       if (functionEnd && functionEnd < (functionStart ?? startDate)) throw new BadRequestException('A function end date cannot be earlier than its start date');
       if (endDate && functionEnd && functionEnd > endDate) throw new BadRequestException('A function period cannot end after its assignment');
       return { functionId: selectedFunctionId, startDate: functionStart, endDate: functionEnd };
@@ -350,6 +351,22 @@ export class OrganizationFunctionAssignmentService {
     const endDate = input.endDate === null || input.endDate === ''
       ? null : this.date(input.endDate, 'endDate');
     if (endDate && endDate < rows[0].startDate) throw new BadRequestException('endDate cannot be earlier than startDate');
+    if (endDate) {
+      const outOfRangeFunctions = await this.db.query(
+        `SELECT 1
+           FROM organization_function_assignment_functions
+          WHERE "assignmentId" = $1
+            AND (
+              ("startDate" IS NOT NULL AND "startDate" > $2)
+              OR ("endDate" IS NOT NULL AND "endDate" > $2)
+            )
+          LIMIT 1`,
+        [assignmentId, endDate],
+      );
+      if (outOfRangeFunctions.length) {
+        throw new ConflictException('The assignment end date cannot precede a function-specific period');
+      }
+    }
     const updated = await this.db.query(
       `UPDATE organization_function_assignments SET "endDate" = $2, "updatedAt" = now()
         WHERE id = $1 RETURNING id, "userId", "projectId", "startDate", "endDate", "isActing", note`,
