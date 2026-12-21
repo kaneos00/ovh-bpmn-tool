@@ -1,7 +1,7 @@
 # Modèle organisationnel cible — V0.9
 
 **Statut :** décisions métier consolidées pour la conception V0.9. Le schéma technique détaillé reste à valider avant migration.
-**Socle de reprise :** `stable/v0.8`, avec portage sélectif des fonctionnalités de `planning/admin-ux-v0.10` sur `feat/organisation-v0.8`.
+**Socle de reprise :** `stable/v0.8`, avec portage sélectif des fonctionnalités de `planning/admin-ux-v0.10` sur `feat/organisation-v0.9`.
 
 ## 1. Principe directeur
 
