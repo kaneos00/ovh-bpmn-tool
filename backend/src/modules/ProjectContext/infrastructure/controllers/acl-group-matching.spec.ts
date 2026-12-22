@@ -1,12 +1,15 @@
 import { Reflector } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { AclGuard } from '../../../../shared-kernel/modules/acl/infrastructure/acl.guard';
+import { metadataKey } from '../../../../shared-kernel/modules/acl/infrastructure/acl.decorator';
 import { UserGroup } from '../../../../shared-kernel/utils/UserGroup';
 
 describe('AclGuard group matching', () => {
   const makeGuard = (allowedGroups: UserGroup[]) => {
+    const handler = {};
+    const controller = {};
     const reflector = {
-      get: jest.fn().mockReturnValue({ allowedGroups }),
+      getAllAndOverride: jest.fn().mockReturnValue({ allowedGroups }),
     } as unknown as Reflector;
     const configService = {
       getOrThrow: jest.fn((key: string) =>
@@ -17,7 +20,8 @@ describe('AclGuard group matching', () => {
 
     const activate = (groups: string) =>
       guard.canActivate({
-        getHandler: () => ({}),
+        getHandler: () => handler,
+        getClass: () => controller,
         switchToHttp: () => ({
           getRequest: () => ({
             headers: {
@@ -28,8 +32,20 @@ describe('AclGuard group matching', () => {
         }),
       } as never);
 
-    return { guard, activate, reflector };
+    return { guard, activate, reflector, handler, controller };
   };
+
+  it('resolves ACL metadata from the handler before the controller', async () => {
+    const { activate, reflector, handler, controller } = makeGuard([
+      UserGroup.Admin,
+    ]);
+
+    await expect(activate('bpmn-tool-admin-demo')).resolves.toBe(true);
+    expect(reflector.getAllAndOverride).toHaveBeenCalledWith(metadataKey, [
+      handler,
+      controller,
+    ]);
+  });
 
   it('accepts the exact organization administrator group', async () => {
     const { activate } = makeGuard([UserGroup.Admin]);
