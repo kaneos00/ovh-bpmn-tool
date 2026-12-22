@@ -22,12 +22,16 @@ export class AclGuard implements CanActivate {
     const remoteUser =
       request.headers[this.configService.getOrThrow('userHeader')];
 
-    const { allowedGroups } = this.reflector.get(
-      metadataKey,
-      context.getHandler(),
-    );
+    // ACL metadata can be declared on a controller or on an individual
+    // handler. Handler metadata takes precedence over controller metadata.
+    const aclContext =
+      this.reflector.getAllAndOverride<{ allowedGroups?: UserGroup[] }>(
+        metadataKey,
+        [context.getHandler(), context.getClass()],
+      ) ?? {};
+    const { allowedGroups } = aclContext;
 
-    if (!allowedGroups || !allowedGroups?.length) {
+    if (!allowedGroups || !allowedGroups.length) {
       if (!remoteUser) {
         throw new UnauthorizedException();
       } else {
